@@ -8,18 +8,19 @@ import { Grain } from './components/Grain'
 import { Cursor } from './components/Cursor'
 import { Preloader } from './components/Preloader'
 import { Menu } from './components/Menu'
-import { Hero } from './components/Hero'
-import { Manifesto } from './components/Manifesto'
-import { Projects } from './components/Projects'
-import { Others } from './components/Others'
-import { Process } from './components/Process'
-import { Story } from './components/Story'
-import { Contact } from './components/Contact'
-import { IdleWalker } from './components/IdleWalker'
+import { Abertura } from './components/Abertura'
+import { Textos } from './components/Textos'
+import { PorDentro } from './components/PorDentro'
+import { Laboratorio } from './components/Laboratorio'
+import { Stack } from './components/Stack'
+import { Gdev } from './components/Gdev'
+import { Historia } from './components/Historia'
+import { Redes } from './components/Redes'
+import { Contato } from './components/Contato'
 import { RecruiterPanel } from './components/RecruiterPanel'
 
-/** Seções abaixo do hero, na ordem da página. Montam uma por quadro (ver App). */
-const SECTIONS = [Manifesto, Projects, Others, Process, Story, Contact]
+/** Seções abaixo da abertura, na ordem da página. Montam uma por quadro (ver App). */
+const SECTIONS = [Textos, PorDentro, Laboratorio, Stack, Gdev, Historia, Redes, Contato]
 
 export default function App() {
   const { open: menuOpen, show: openMenu, hide: closeMenu } = useOverlayState()
@@ -27,9 +28,7 @@ export default function App() {
   const navigate = useCallback(
     (id: SectionId) => {
       closeMenu()
-      // Em projetos o destino é o palco (onde ele prende), não a faixa de cor antes dele.
-      const target =
-        id === 'projetos' ? document.querySelector<HTMLElement>('[data-projects-stage]') : document.getElementById(id)
+      const target = document.getElementById(id)
       if (target) navigateTo(target)
     },
     [closeMenu],
@@ -43,8 +42,7 @@ export default function App() {
     showRecruiter()
   }, [closeMenu, showRecruiter])
 
-  // O hero monta primeiro; as outras seções entram uma por quadro, cada uma numa transição. Montar as seis de uma vez
-  // virava uma tarefa só de quase um segundo no celular (DOM, estilo e gatilhos), travando a digitação do preloader,
+  // A abertura monta primeiro; as outras seções entram uma por quadro, pra não travar a digitação do preloader,
   // que cobre esse tempo.
   const [mounted, setMounted] = useState(0)
   const sectionsReady = mounted === SECTIONS.length
@@ -56,15 +54,20 @@ export default function App() {
 
   return (
     <LenisProvider>
+      <a
+        href="#textos"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10002] focus:bg-acid focus:px-4 focus:py-3 focus:text-bg"
+      >
+        ir ao conteúdo
+      </a>
       <Hud menuOpen={menuOpen} onMenu={openMenu} onRecruiter={openRecruiter} sectionsReady={sectionsReady} />
       <main>
-        <Hero />
+        <Abertura />
         {/* A lista só cresce e nunca muda de ordem: a posição serve de chave. */}
         {SECTIONS.slice(0, mounted).map((Section, i) => (
           <Section key={i} />
         ))}
       </main>
-      <IdleWalker />
       <Grain sectionsReady={sectionsReady} />
       <Menu open={menuOpen} onClose={closeMenu} onNavigate={navigate} onRecruiter={openRecruiter} />
       <RecruiterPanel open={recruiter.open} onClose={recruiter.hide} />
