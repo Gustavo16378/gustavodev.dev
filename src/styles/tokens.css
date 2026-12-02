@@ -8,6 +8,10 @@
   --c-muted-hi: var(--c-muted);
   --c-surface: #141210;
   --c-border: #2e2924;
+  --c-edge: #4a423b;
+  --c-soft: #c9c0b6;
+  --c-deep: #050504;
+  --c-shell: #1e1a17;
 
   /* ambientes dos projetos (seção 03) */
   --c-stewer-bg: #14110a;
