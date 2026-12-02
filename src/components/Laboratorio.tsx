@@ -3,20 +3,6 @@ import { useReveal } from '../motion/useReveal'
 import { laboratorio, type Experimento } from '../data/laboratorio'
 import { CabecalhoSecao } from './Ui'
 
-/** Desenho do disco de luz em volta do buraco negro (no lugar da captura, até gravar o projeto rodando). */
-function DesenhoBuracoNegro() {
-  return (
-    <svg viewBox="0 0 420 260" className="h-auto w-[86%] max-w-[420px]" role="img" aria-label="Desenho de um buraco negro com disco de luz em volta">
-      <ellipse cx="210" cy="140" rx="196" ry="38" fill="none" stroke="var(--c-acid)" strokeOpacity="0.35" strokeWidth="14" />
-      <ellipse cx="210" cy="140" rx="176" ry="30" fill="none" stroke="var(--c-acid)" strokeOpacity="0.7" strokeWidth="6" />
-      <path d="M110 132 A100 100 0 0 1 310 132" fill="none" stroke="var(--c-acid)" strokeOpacity="0.75" strokeWidth="10" />
-      <circle cx="210" cy="132" r="72" fill="var(--c-deep)" />
-      <circle cx="210" cy="132" r="76" fill="none" stroke="var(--c-bone)" strokeOpacity="0.7" strokeWidth="2" />
-      <path d="M14 146 A196 38 0 0 0 406 146" fill="none" stroke="var(--c-acid)" strokeWidth="9" />
-    </svg>
-  )
-}
-
 function DesenhoMapaDeCalor() {
   return (
     <svg viewBox="0 0 260 260" className="size-[180px] md:size-[260px]" role="img" aria-label="Mapa de calor de posições num mapa do jogo">
@@ -36,8 +22,15 @@ function DesenhoMapaDeCalor() {
 function Visual({ id }: { id: Experimento['id'] }) {
   if (id === 'buraco-negro')
     return (
-      <div className="flex h-[200px] items-center justify-center overflow-hidden bg-deep md:h-[300px]">
-        <DesenhoBuracoNegro />
+      <div className="h-[200px] overflow-hidden bg-deep md:h-[300px]">
+        <img
+          src="/prints/buraco-negro.webp"
+          alt="Buraco negro com o disco de luz entortado pela gravidade, rodando no navegador"
+          width={970}
+          height={590}
+          loading="lazy"
+          className="block size-full object-cover"
+        />
       </div>
     )
   if (id === 'cs2')
@@ -82,6 +75,7 @@ export function Laboratorio() {
                 <span className="text-[22px] leading-tight font-medium text-bone md:text-[28px]">{e.titulo}</span>
                 <span className="text-[15px] leading-normal text-muted md:text-base">{e.texto}</span>
               </span>
+              {e.url ? <span className="mt-auto font-mono text-xs text-acid md:text-[13px]">ver no ar →</span> : null}
             </>
           )
           const caixa = 'flex h-full flex-col gap-4 border border-border bg-surface p-4 md:gap-[22px] md:p-6'
