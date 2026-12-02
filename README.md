@@ -18,8 +18,8 @@ Cloudflare Pages, projeto `meu-portifolio`, build `npm run build` com saída em 
 ## Onde está cada coisa
 
 - `src/components`: um arquivo por seção, mais HUD, menu, painéis e personagem.
-- `src/motion`: GSAP, Lenis e o palco em passos (`steppedStage.ts`), usado pelos projetos e pela seção 02.
-- `src/data`: projetos, camadas da seção 02, stack, linha do tempo e contato.
+- `src/motion`: GSAP, Lenis, a entrada das seções ao rolar (`useReveal.ts`) e o scroll travado dos painéis.
+- `src/data`: o conteúdo de cada seção (textos, projetos por dentro, laboratório, stack, GDEV TECH, história, redes e o painel "agora"). Pra atualizar o site, quase sempre basta mexer aqui.
 - `src/styles`: cores em `tokens.css` (único lugar com cor literal), fontes e estilos globais.
 - `public`: fontes, fotos, prints, personagem, CVs, og.png, robots.txt e sitemap.xml.
 
