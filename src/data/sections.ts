@@ -19,11 +19,11 @@ export interface SectionInfo {
 
 export const sections: SectionInfo[] = [
   { id: 'abertura', label: 'abertura' },
-  { id: 'textos', label: 'textos', nav: true },
+  { id: 'textos', label: 'blog', nav: true },
   { id: 'por-dentro', label: 'por dentro', nav: true },
   { id: 'laboratorio', label: 'laboratório', nav: true },
   { id: 'stack', label: 'stack' },
-  { id: 'gdev', label: 'gdev tech', nav: true },
+  { id: 'gdev', label: 'GDEV TECH', nav: true },
   { id: 'historia', label: 'história', nav: true },
   { id: 'redes', label: 'redes' },
   { id: 'contato', label: 'contato' },
