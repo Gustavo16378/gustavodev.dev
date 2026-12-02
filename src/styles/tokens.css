@@ -1,13 +1,13 @@
 /* Único lugar do projeto com cores literais. Componentes usam só as vars. */
 :root {
   /* base */
-  --c-bg: #0b0f0c;
-  --c-acid: #c6f24e;
-  --c-bone: #f2f0e8;
-  --c-muted: #a9afa3;
+  --c-bg: #0c0b0a;
+  --c-acid: #ff8a1f;
+  --c-bone: #f5f2ec;
+  --c-muted: #a89d92;
   --c-muted-hi: var(--c-muted);
-  --c-surface: #0e120f;
-  --c-border: #2a312b;
+  --c-surface: #141210;
+  --c-border: #2e2924;
 
   /* ambientes dos projetos (seção 03) */
   --c-stewer-bg: #14110a;
@@ -37,7 +37,7 @@
   /* frame dos projetos: borda de 1px na cor do ambiente e sombra suave */
   --frame-edge: color-mix(in srgb, var(--accent) 55%, transparent);
   /* fundo da tela "api" dentro dos frames */
-  --c-terminal: #070a08;
+  --c-terminal: #080706;
 
   /* pé do print escurecido quando o nome fica por cima */
   --scrim: color-mix(in srgb, #000 92%, transparent);
