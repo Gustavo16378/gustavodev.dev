@@ -95,6 +95,26 @@ export function Hud({ menuOpen, onMenu, onRecruiter, sectionsReady }: HudProps) 
         <span className="sr-only">, voltar pro topo</span>
       </button>
 
+      {/* Computador largo: atalhos pras seções principais, no meio do topo. */}
+      <nav aria-label="Seções" className="absolute left-1/2 hidden -translate-x-1/2 gap-7 lg:flex" style={{ top: edge.top }}>
+        {sections
+          .filter((s) => s.nav)
+          .map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              onClick={(e) => {
+                e.preventDefault()
+                const el = document.getElementById(s.id)
+                if (el) navigateTo(el)
+              }}
+              className={`pointer-events-auto -m-2 p-2 transition-[color] duration-200 hover:text-acid ${current.id === s.id ? 'text-acid' : 'text-bone'}`}
+            >
+              {s.label}
+            </a>
+          ))}
+      </nav>
+
       <div className="absolute flex items-center gap-6" style={{ top: edge.top, right: edge.right }}>
         <button
           ref={recruiterRef}

@@ -100,11 +100,11 @@ export function RecruiterPanel({ open, onClose }: RecruiterPanelProps) {
 
           <section>
             <h3 className="font-mono text-[11px] text-muted md:text-xs">stack</h3>
-            <dl className="mt-3 grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 font-mono text-xs md:text-sm">
+            <dl className="mt-3 grid grid-cols-[7.5rem_1fr] gap-x-4 gap-y-2 font-mono text-xs md:text-sm">
               {stackGroups.map((g) => (
                 <div key={g.label} className="contents">
                   <dt className="text-acid">{g.label}</dt>
-                  <dd className="text-bone">{g.items.join(' · ')}</dd>
+                  <dd className="text-bone">{g.items.map((it) => it.nome).join(' · ')}</dd>
                 </div>
               ))}
             </dl>

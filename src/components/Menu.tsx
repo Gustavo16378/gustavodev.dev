@@ -12,8 +12,10 @@ interface MenuItemData {
 }
 
 const items: MenuItemData[] = [
-  { id: 'projetos', label: 'projetos' },
-  { id: 'processo', label: 'como funciona' },
+  { id: 'textos', label: 'textos' },
+  { id: 'por-dentro', label: 'por dentro' },
+  { id: 'laboratorio', label: 'laboratório' },
+  { id: 'gdev', label: 'gdev tech' },
   { id: 'historia', label: 'história' },
   { id: 'contato', label: 'contato' },
 ]
@@ -40,7 +42,7 @@ function MenuItem({ item, open, onNavigate }: { item: MenuItemData; open: boolea
       className="group flex items-start gap-3 md:gap-5"
     >
       <span className="pt-[0.9em] font-mono text-[11px] text-muted md:text-xs">{pad2(sectionIndex(item.id) + 1)}</span>
-      <span className="relative block font-display text-[min(14vw,12svh)] leading-[0.95] uppercase md:text-[min(10vw,15svh)]">
+      <span className="relative block font-display text-[min(13vw,9svh)] leading-[0.95] uppercase md:text-[min(9vw,11svh)]">
         <span className="block text-bone transition-[opacity] duration-200 group-hover:opacity-0 group-focus-visible:opacity-0">
           {item.label}
         </span>
