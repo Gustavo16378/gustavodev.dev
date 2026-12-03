@@ -3,9 +3,9 @@ import type { Capa } from '../../data/blog'
 /**
  * Capa de um texto do blog, desenhada em código com a mesma manchete do card do LinkedIn.
  * Tem cores próprias (não segue o tema da seção) e mede tudo pelo tamanho da caixa (cq*),
- * então serve de miniatura, de card e de capa larga sem trocar nada.
+ * então serve de card e de capa larga sem trocar nada. Na miniatura (`mini`) sai o rodapé e a manchete cresce.
  */
-export function CapaPost({ capa, className = '' }: { capa: Capa; className?: string }) {
+export function CapaPost({ capa, mini = false, className = '' }: { capa: Capa; mini?: boolean; className?: string }) {
   const cores = capa.claro
     ? { fundo: '#ede6da', texto: '#1a1613', destaque: '#c25a00', apagado: '#6b6158', linha: 'rgb(26 22 19 / 0.07)' }
     : { fundo: '#0f0d0b', texto: '#f5f2ec', destaque: '#ff8a1f', apagado: '#a89d92', linha: 'rgb(255 138 31 / 0.07)' }
@@ -22,7 +22,10 @@ export function CapaPost({ capa, className = '' }: { capa: Capa; className?: str
       }}
     >
       <div className="absolute inset-0 flex flex-col justify-between p-[6cqw]">
-        <span className="font-mono text-[max(9px,min(2.6cqw,4.4cqh))] tracking-[0.06em] uppercase" style={{ color: cores.destaque }}>
+        <span
+          className={`font-mono tracking-[0.06em] uppercase ${mini ? 'truncate text-[max(8px,5.5cqw)]' : 'text-[max(9px,min(2.6cqw,4.4cqh))]'}`}
+          style={{ color: cores.destaque }}
+        >
           {'// '}
           {capa.rotulo}
         </span>
@@ -30,14 +33,17 @@ export function CapaPost({ capa, className = '' }: { capa: Capa; className?: str
           {capa.linhas.map((l, i) => (
             <span
               key={l}
-              className="font-display text-[min(10.5cqw,17cqh)] leading-[0.88] uppercase"
+              className={`font-display leading-[0.88] uppercase ${mini ? 'text-[min(13cqw,20cqh)]' : 'text-[min(10.5cqw,17cqh)]'}`}
               style={{ color: i === capa.destaque ? cores.destaque : cores.texto }}
             >
               {l}
             </span>
           ))}
         </span>
-        <span className="flex justify-between font-mono text-[max(8px,min(2cqw,3.4cqh))]" style={{ color: cores.apagado }}>
+        <span
+          className={`justify-between font-mono ${mini ? 'hidden' : 'flex'} text-[max(8px,min(2cqw,3.4cqh))]`}
+          style={{ color: cores.apagado }}
+        >
           <span>Gustavo Barbosa Lima</span>
           <span>gustavodev.dev</span>
         </span>
