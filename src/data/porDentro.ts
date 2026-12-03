@@ -38,8 +38,8 @@ export const porDentro: ProjetoPorDentro[] = [
   {
     id: 'arte-de-amar',
     nome: 'Arte de Amar',
-    selo: 'ong em palmas desde 2015 · custo zero',
-    linha: 'Site e painel da ONG que atende crianças e famílias. Projeto em grupo de cinco, em que fiquei com o desenvolvimento.',
+    selo: 'projeto integrador · unitins · custo zero',
+    linha: 'Site e painel da ONG que atende crianças e famílias, feito em grupo no Projeto Integrador de Sistemas de Informação da UNITINS, com Állany Miguel, Amanda Ribeiro, Cauã Coelho e Tallita Gabriela. Fiquei com o desenvolvimento.',
     camadas: [
       { nome: 'tela', valor: 'React, Vite e GSAP' },
       { nome: 'painel', valor: '/admin com login e auditoria' },
