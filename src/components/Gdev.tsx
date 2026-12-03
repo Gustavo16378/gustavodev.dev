@@ -42,6 +42,8 @@ export function Gdev() {
           <a data-revelar href={gdev.url} target="_blank" rel="noopener noreferrer" className="levanta block aspect-[1920/930] overflow-hidden border border-edge">
             <img
               src="/gdev/site.webp"
+              srcSet="/gdev/site-800.webp 800w, /gdev/site.webp 1920w"
+              sizes="(min-width: 768px) 50vw, calc(100vw - 48px)"
               alt="Abertura do site da GDEV TECH"
               width={1920}
               height={930}

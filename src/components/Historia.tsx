@@ -46,7 +46,7 @@ export function Historia() {
           data-revelar
           src="/foto/maos-juntas-sem-fundo.webp"
           srcSet="/foto/maos-juntas-sem-fundo-640.webp 640w, /foto/maos-juntas-sem-fundo.webp 823w"
-          sizes="(min-width: 768px) 440px, 100vw"
+          sizes="(min-width: 768px) 440px, min(400px, 100vw)"
           alt="Gustavo com as mãos juntas, olhando pra câmera"
           width={823}
           height={1052}
