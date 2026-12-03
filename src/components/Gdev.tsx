@@ -9,15 +9,15 @@ export function Gdev() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="gdev" aria-labelledby="t-gdev" className="mx-auto max-w-[1376px] px-5 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="gdev" aria-labelledby="t-gdev" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
       <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-16">
         <div className="flex flex-col gap-6 md:gap-8">
           <Rotulo>// a empresa</Rotulo>
           <h2 id="t-gdev" data-revelar className="m-0">
-            <img src="/gdev/logo.svg" alt="GDEV TECH" width={488} height={138} loading="lazy" className="block h-auto w-[280px] md:w-[440px]" />
+            <img src="/gdev/logo-claro.svg" alt="GDEV TECH" width={488} height={138} loading="lazy" className="block h-auto w-[280px] md:w-[440px]" />
           </h2>
           {gdev.paragrafos.map((p, i) => (
-            <p key={p} data-revelar className={`m-0 leading-normal ${i === 0 ? 'text-[19px] text-bone md:text-[22px]' : 'text-base text-muted md:text-lg'}`}>
+            <p key={p} data-revelar className={`m-0 leading-relaxed md:leading-normal ${i === 0 ? 'text-[19px] text-bone md:text-[22px]' : 'text-base text-muted md:text-lg'}`}>
               {p}
             </p>
           ))}
@@ -36,9 +36,9 @@ export function Gdev() {
           </a>
           <ul className="m-0 list-none border-b border-border p-0">
             {gdev.frentes.map((f) => (
-              <li key={f.titulo} data-revelar className="flex flex-col gap-1 border-t border-border py-3.5 md:grid md:grid-cols-[220px_1fr] md:gap-5 md:py-4">
+              <li key={f.titulo} data-revelar className="flex flex-col gap-1.5 border-t border-border py-5 md:grid md:grid-cols-[220px_1fr] md:gap-5 md:py-4">
                 <span className="text-[17px] font-medium text-bone md:text-lg">{f.titulo}</span>
-                <span className="text-[15px] leading-normal text-muted md:text-base">{f.texto}</span>
+                <span className="text-[15px] leading-relaxed text-muted md:text-base md:leading-normal">{f.texto}</span>
               </li>
             ))}
           </ul>

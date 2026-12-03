@@ -153,3 +153,52 @@ html.has-cursor * {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/*
+  Tema claro: troca as cores da paleta só dentro do elemento, então os componentes feitos
+  pro fundo escuro se invertem sem trocar classe nenhuma (mesmo esquema do site da GDEV TECH).
+  .tema-claro só troca as cores (o HUD usa); .secao-clara também pinta o fundo de ponta a ponta.
+*/
+.tema-claro {
+  --c-bg: #f5f2ec;
+  --c-bone: #1a1613;
+  --c-muted: #5e554d;
+  --c-surface: #ebe4d9;
+  --c-border: #d9cfc2;
+  --c-edge: #b3a698;
+  --c-soft: #3a332d;
+  --c-acid: #b45200;
+  --c-deep: #e4dbce;
+  --c-shell: #2a2420;
+  --grid-line: color-mix(in srgb, #b45200 7%, transparent);
+  --mark-stroke: color-mix(in srgb, #5e554d 30%, transparent);
+  --card-edge: color-mix(in srgb, #1a1613 14%, transparent);
+  --row-hover: color-mix(in srgb, #b45200 7%, transparent);
+  --button-ghost: color-mix(in srgb, #f5f2ec 82%, transparent);
+  --hud-edge: color-mix(in srgb, #1a1613 35%, transparent);
+  --hud-band: color-mix(in srgb, #f5f2ec 88%, transparent);
+  --glare: linear-gradient(105deg, transparent 30%, color-mix(in srgb, #fff 40%, transparent) 50%, transparent 70%);
+  color: var(--c-bone);
+}
+.secao-clara {
+  background-color: var(--c-bg);
+  /* fundo de ponta a ponta mesmo com a seção limitada a 1376px */
+  box-shadow: 0 0 0 100vmax var(--c-bg);
+  clip-path: inset(0 -100vmax);
+  padding-bottom: 120px;
+}
+@media (min-width: 768px) {
+  .secao-clara {
+    padding-bottom: 200px;
+  }
+}
+
+/* Respiro escuro antes de cada seção clara: a seção anterior não encosta na faixa clara. */
+.secao-clara {
+  margin-top: 96px;
+}
+@media (min-width: 768px) {
+  .secao-clara {
+    margin-top: 140px;
+  }
+}

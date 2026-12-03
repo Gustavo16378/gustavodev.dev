@@ -9,7 +9,7 @@ export function Textos() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="textos" aria-labelledby="t-textos" className="mx-auto max-w-[1376px] px-5 pt-[120px] md:px-8 md:pt-[180px]">
+    <section ref={ref} id="textos" aria-labelledby="t-textos" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[180px]">
       <CabecalhoSecao
         id="t-textos"
         rotulo="// textos"

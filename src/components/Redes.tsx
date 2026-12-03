@@ -18,7 +18,7 @@ export function Redes() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="redes" aria-labelledby="t-redes" className="mx-auto max-w-[1376px] px-5 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="redes" aria-labelledby="t-redes" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
       <CabecalhoSecao
         id="t-redes"
         rotulo="// redes"
@@ -43,7 +43,7 @@ export function Redes() {
               <span className="flex flex-1 flex-col gap-1 md:flex-none md:gap-2">
                 <span className="hidden font-mono text-xs text-muted md:block">{r.rede}</span>
                 <span className="text-lg font-medium text-bone md:text-2xl">{r.handle}</span>
-                <span className="text-sm leading-normal text-muted md:text-[15px]">{r.papel}</span>
+                <span className="text-sm leading-relaxed text-muted md:text-[15px] md:leading-normal">{r.papel}</span>
               </span>
               <span aria-hidden className="font-mono text-[13px] text-acid md:hidden">
                 →

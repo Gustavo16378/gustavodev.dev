@@ -36,7 +36,7 @@ export function Laboratorio() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="laboratorio" aria-labelledby="t-lab" className="mx-auto max-w-[1376px] px-5 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="laboratorio" aria-labelledby="t-lab" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
       <CabecalhoSecao
         id="t-lab"
         rotulo="// laboratório"
@@ -51,7 +51,7 @@ export function Laboratorio() {
               <span className="flex flex-col gap-2.5">
                 <span className="font-mono text-[11px] text-acid md:text-xs">{e.tag}</span>
                 <span className="text-[22px] leading-tight font-medium text-bone md:text-[28px]">{e.titulo}</span>
-                <span className="text-[15px] leading-normal text-muted md:text-base">{e.texto}</span>
+                <span className="text-[15px] leading-relaxed text-muted md:text-base md:leading-normal">{e.texto}</span>
               </span>
               {e.url ? <span className="mt-auto font-mono text-xs text-acid md:text-[13px]">ver no ar →</span> : null}
             </>
