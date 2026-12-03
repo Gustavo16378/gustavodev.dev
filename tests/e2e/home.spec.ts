@@ -37,8 +37,11 @@ test('as imagens da página carregam', async ({ page }) => {
 
 test('a stack mostra a logo de cada tecnologia que tem logo', async ({ page }) => {
   await abrir(page)
-  await expect(page.locator('#stack img[src="/icones/java.svg"]')).toHaveCount(1)
-  expect(await page.locator('#stack img').count()).toBeGreaterThan(20)
+  // as logos são máscaras pintadas na cor da marca: o arquivo vem no mask-image
+  const java = page.locator('#stack [style*="/icones/java.svg"]')
+  await expect(java).toHaveCount(1)
+  await expect(java).toHaveCSS('background-color', 'rgb(231, 111, 0)')
+  expect(await page.locator('#stack [style*="/icones/"]').count()).toBeGreaterThan(20)
 })
 
 test('nenhum texto da página usa travessão', async ({ page }) => {
