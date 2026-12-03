@@ -8,8 +8,9 @@ const DOMINIO = 'https://gustavodev.dev'
 /**
  * Depois do build, gera o HTML de /blog e de cada texto (blog/<slug>.html) com título, descrição,
  * canônico e prévia de link próprios. O LinkedIn e o WhatsApp não rodam JavaScript: sem isso,
- * todo link de texto mostraria a prévia da home. Também gera o sitemap com todas as páginas e, em cada HTML,
- * o modulepreload do pedaço de código daquela página (o main.tsx carrega cada página sob demanda).
+ * todo link de texto mostraria a prévia da home. Também gera o sitemap com todas as páginas, o 404.html
+ * (sem ele o Cloudflare Pages responde 200 com a home pra qualquer endereço, e o Google indexa página que não existe)
+ * e, em cada HTML, o modulepreload do pedaço de código daquela página (o main.tsx carrega cada página sob demanda).
  */
 export function paginasBlog(): Plugin {
   let config: ResolvedConfig
@@ -24,6 +25,7 @@ export function paginasBlog(): Plugin {
       const original = await readFile(join(saida, 'index.html'), 'utf8')
       const modelo = comPreload(original, bundle, 'components/blog/Blog.tsx')
       await writeFile(join(saida, 'index.html'), comPreload(original, bundle, 'src/App.tsx'))
+      await writeFile(join(saida, '404.html'), pagina404(comPreload(original, bundle, 'components/NotFound.tsx')))
 
       const paginas = [
         {
@@ -32,6 +34,15 @@ export function paginasBlog(): Plugin {
           titulo: 'Blog · Gustavo Barbosa Lima',
           descricao: 'Artigos sobre back-end, arquitetura, banco de dados e carreira, a partir do que aparece em projeto de verdade.',
           imagem: undefined as Imagem | undefined,
+          dados: {
+            '@context': 'https://schema.org',
+            '@type': 'Blog',
+            name: 'Blog · Gustavo Barbosa Lima',
+            url: `${DOMINIO}/blog`,
+            inLanguage: 'pt-BR',
+            author: AUTOR,
+          } as object,
+          data: undefined as string | undefined,
         },
         ...posts.map((p) => ({
           arquivo: `blog/${p.slug}.html`,
@@ -39,12 +50,32 @@ export function paginasBlog(): Plugin {
           titulo: `${p.titulo} · Gustavo Barbosa Lima`,
           descricao: p.resumo,
           imagem: { url: `${DOMINIO}/capas/${p.slug}.jpg`, alt: `Card do post: ${p.titulo}` },
+          dados: {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: p.titulo,
+            description: p.resumo,
+            datePublished: p.data,
+            inLanguage: 'pt-BR',
+            url: `${DOMINIO}/blog/${p.slug}`,
+            mainEntityOfPage: `${DOMINIO}/blog/${p.slug}`,
+            image: `${DOMINIO}/capas/${p.slug}.jpg`,
+            keywords: p.temas.join(', '),
+            author: AUTOR,
+            sameAs: p.linkedin,
+          } as object,
+          data: p.data as string | undefined,
         })),
       ]
       for (const pg of paginas) {
         const destino = join(saida, pg.arquivo)
         await mkdir(dirname(destino), { recursive: true })
-        await writeFile(destino, montar(modelo, pg.titulo, pg.descricao, DOMINIO + pg.url, pg.imagem))
+        let html = montar(modelo, pg.titulo, pg.descricao, DOMINIO + pg.url, pg.imagem)
+        html = trocar(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, dadosEstruturados(pg.dados))
+        if (pg.data) {
+          html = trocar(html, /<meta property="og:image" /, `<meta property="article:published_time" content="${pg.data}" />\n    <meta property="og:image" `)
+        }
+        await writeFile(destino, html)
       }
 
       const hoje = new Date().toISOString().slice(0, 10)
@@ -62,6 +93,11 @@ export function paginasBlog(): Plugin {
     },
   }
 }
+
+const AUTOR = { '@type': 'Person', name: 'Gustavo Barbosa Lima', url: `${DOMINIO}/` }
+
+const dadosEstruturados = (dados: object) =>
+  `<script type="application/ld+json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script>`
 
 /**
  * Acrescenta no <head> o modulepreload do pedaço de código da página (e dos pedaços que ele importa),
@@ -84,6 +120,14 @@ function comPreload(html: string, bundle: Rollup.OutputBundle, modulo: string) {
   visitar(alvo)
   const links = [...arquivos].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('\n    ')
   return trocar(html, /<\/head>/, `    ${links}\n  </head>`)
+}
+
+/** A página de não encontrado: mesmo app, mas fora do Google e sem canônico apontando pra home. */
+function pagina404(html: string) {
+  html = trocar(html, /<title>[^<]*<\/title>/, '<title>Página não encontrada · Gustavo Barbosa Lima</title>')
+  html = trocar(html, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex" />')
+  html = trocar(html, /\s*<link rel="canonical" href="[^"]*" \/>/, '')
+  return html
 }
 
 const atributo = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
