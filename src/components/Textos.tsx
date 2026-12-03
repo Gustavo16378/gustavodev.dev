@@ -1,11 +1,11 @@
 import { useRef } from 'react'
 import { useReveal } from '../motion/useReveal'
-import { posts, temas, minutosDeLeitura, dataCurta } from '../data/blog'
+import { posts, temas, dataCurta } from '../data/blog'
 import { CabecalhoSecao } from './Ui'
 import { Fundo } from './Fundo'
-import { CapaPost } from './blog/CapaPost'
+import { CardArtigo, LinhaArtigo } from './blog/CardsBlog'
 
-/** O blog na home: o texto mais lido em destaque largo, os três mais recentes em cards e os temas. */
+/** O blog na home: barra de blog, o artigo mais lido em destaque, os recentes do lado e os temas. */
 export function Textos() {
   const ref = useRef<HTMLElement>(null)
   useReveal(ref)
@@ -24,51 +24,53 @@ export function Textos() {
       <CabecalhoSecao
         id="t-textos"
         rotulo="// blog"
-        linhas={['Como eu', 'penso']}
-        texto="Escrevo sobre os problemas de back-end que aparecem em projeto de verdade: o que deu errado, o que eu fiz e por que fiz assim."
+        linhas={['Blog']}
+        texto="Artigos sobre os problemas de back-end que aparecem em projeto de verdade: o que deu errado, o que eu fiz e por quê. Os marcados com “+ código e referências” vão além do que saiu no LinkedIn."
       />
 
-      <a
+      {/* Barra do blog: quem escreve, quantos artigos e o caminho pra lista toda. */}
+      <div
         data-revelar
-        href={`/blog/${destaque.slug}`}
-        className="levanta group flex flex-col border border-border bg-surface no-underline md:flex-row"
+        className="mb-6 flex flex-col gap-3 border-y-2 border-double border-edge py-3.5 font-mono text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between md:mb-8 md:text-xs"
       >
-        <div className="aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[min(380px,42svh)] md:w-[58%] md:flex-none">
-          <CapaPost capa={destaque.capa} />
-        </div>
-        <span className="flex flex-col justify-between gap-6 p-6 md:p-10">
-          <span className="flex flex-col gap-4">
-            <span className="font-mono text-[11px] text-acid md:text-xs">
-              mais lido no LinkedIn · {destaque.temas[0]} · {minutosDeLeitura(destaque)} min
-            </span>
-            <span className="text-[26px] leading-[1.15] font-medium text-bone md:text-[clamp(28px,2.6vw,40px)]">{destaque.titulo}</span>
-            <span className="text-base leading-relaxed text-muted md:text-[17px]">{destaque.resumo}</span>
-          </span>
-          <span className="font-mono text-xs text-acid md:text-[13px]">
-            ler o texto <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+        <span className="flex items-center gap-2.5">
+          <img
+            src="/foto/gustavo-avatar.webp"
+            alt=""
+            width={24}
+            height={24}
+            loading="lazy"
+            className="size-6 rounded-full bg-border object-cover"
+          />
+          <span>
+            por <span className="text-bone">Gustavo Barbosa Lima</span> · {posts.length} artigos · último em {dataCurta(posts[0].data)}
           </span>
         </span>
-      </a>
+        <a href="/blog" className="inline-flex min-h-11 items-center text-acid no-underline sm:min-h-0">
+          todos os artigos →
+        </a>
+      </div>
 
-      <ul className="m-0 mt-5 grid list-none gap-5 p-0 md:mt-6 md:grid-cols-3 md:gap-6">
-        {recentes.map((p) => (
-          <li key={p.slug} data-revelar>
-            <a href={`/blog/${p.slug}`} className="levanta flex h-full flex-col border border-border bg-surface no-underline">
-              <div className="aspect-[16/10] overflow-hidden border-b border-border">
-                <CapaPost capa={p.capa} />
-              </div>
-              <span className="flex flex-col gap-3 p-5 md:p-6">
-                <span className="font-mono text-[11px] text-muted md:text-xs">
-                  {dataCurta(p.data)} · {p.temas[0]} · {minutosDeLeitura(p)} min
-                </span>
-                <span className="text-xl leading-snug font-medium text-bone md:text-[22px]">{p.titulo}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:gap-10">
+        <div data-revelar>
+          <CardArtigo p={destaque} destaque extra="mais lido" />
+        </div>
+        <div data-revelar className="flex flex-col">
+          <h3 className="m-0 border-b border-border pb-3 font-mono text-xs font-normal text-acid">recentes</h3>
+          <ul className="m-0 list-none divide-y divide-border p-0">
+            {recentes.map((p) => (
+              <li key={p.slug}>
+                <LinhaArtigo p={p} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-      <div data-revelar className="mt-8 flex flex-col gap-5 border-y border-dashed border-edge py-6 md:mt-10 md:flex-row md:items-center md:justify-between">
+      <div
+        data-revelar
+        className="mt-8 flex flex-col gap-5 border-t border-dashed border-edge pt-6 md:mt-10 md:flex-row md:items-center md:justify-between"
+      >
         <nav aria-label="Temas do blog" className="flex flex-wrap gap-2 font-mono text-xs">
           {temas.slice(0, 6).map((t) => (
             <a
@@ -81,7 +83,7 @@ export function Textos() {
           ))}
         </nav>
         <a href="/blog" className="inline-flex min-h-11 items-center font-mono text-[13px] text-acid no-underline">
-          ver todos os {posts.length} textos →
+          ler os {posts.length} artigos →
         </a>
       </div>
     </section>
