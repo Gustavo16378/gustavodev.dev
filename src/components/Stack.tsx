@@ -8,7 +8,7 @@ export function Stack() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="stack" aria-labelledby="t-stack" className="mx-auto max-w-[1376px] px-5 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="stack" aria-labelledby="t-stack" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
       <CabecalhoSecao
         id="t-stack"
         rotulo="// stack"

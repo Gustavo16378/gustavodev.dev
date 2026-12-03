@@ -11,7 +11,7 @@ export function Contato() {
   const github = social.find((s) => s.label === 'github')
 
   return (
-    <section ref={ref} id="contato" aria-labelledby="t-contato" className="mx-auto max-w-[1376px] px-5 pt-[140px] pb-28 md:px-8 md:pt-[220px] md:pb-24">
+    <section ref={ref} id="contato" aria-labelledby="t-contato" className="mx-auto max-w-[1376px] px-6 pt-[140px] pb-28 md:px-8 md:pt-[220px] md:pb-24">
       <Rotulo>// contato</Rotulo>
       <h2 id="t-contato" data-titulo className="mt-5 mb-0 font-display text-[13.3vw] leading-[0.86] uppercase md:text-[clamp(80px,8.9vw,128px)]">
         <a href={`mailto:${contact.email}`} className="block text-bone no-underline transition-[color] duration-200 hover:text-acid">
@@ -47,7 +47,7 @@ export function Contato() {
           rel="noopener noreferrer"
           className="flex flex-col gap-2.5 border border-border p-[18px] no-underline transition-[border-color] duration-300 hover:border-edge md:max-w-[520px] md:flex-row md:items-center md:gap-[18px] md:px-6"
         >
-          <span className="text-[15px] leading-normal text-muted md:text-base">
+          <span className="text-[15px] leading-relaxed text-muted md:text-base md:leading-normal">
             Precisa de um site ou sistema pra sua empresa? Isso eu faço pela <span className="text-bone">GDEV TECH</span>.
           </span>
           <span className="font-mono text-xs whitespace-nowrap text-acid md:text-[13px]">ir pra lá →</span>

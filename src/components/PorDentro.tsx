@@ -40,12 +40,12 @@ function Projeto({ p, invertido }: { p: ProjetoPorDentro; invertido: boolean }) 
   return (
     <article
       aria-labelledby={`p-${p.id}`}
-      className={`grid gap-[18px] border-t border-border pt-8 md:gap-14 md:py-14 ${invertido ? 'md:grid-cols-[0.85fr_1.15fr]' : 'md:grid-cols-[1.15fr_0.85fr]'}`}
+      className={`grid gap-9 border-t border-border pt-12 pb-16 md:gap-14 md:py-14 ${invertido ? 'md:grid-cols-[0.85fr_1.15fr]' : 'md:grid-cols-[1.15fr_0.85fr]'}`}
     >
       <div className={invertido ? 'md:order-2' : ''}>
         <Imagem p={p} />
       </div>
-      <div className="flex flex-col gap-[18px] md:gap-7">
+      <div className="flex flex-col gap-7 md:gap-7">
         <div className="flex flex-col gap-2.5">
           <span data-revelar className="font-mono text-[11px] text-acid md:text-xs">
             {p.selo}
@@ -57,7 +57,7 @@ function Projeto({ p, invertido }: { p: ProjetoPorDentro; invertido: boolean }) 
               </span>
             </span>
           </h3>
-          <p data-revelar className="m-0 text-base leading-normal text-muted md:text-lg">
+          <p data-revelar className="m-0 text-base leading-relaxed text-muted md:text-lg md:leading-normal">
             {p.linha}
           </p>
         </div>
@@ -66,8 +66,8 @@ function Projeto({ p, invertido }: { p: ProjetoPorDentro; invertido: boolean }) 
             const ultima = i === p.camadas.length - 1 ? 'border-b' : ''
             return (
               <div key={c.nome} className="contents">
-                <dt className={`border-t border-border py-2.5 text-muted md:py-3 ${ultima}`}>{c.nome}</dt>
-                <dd className={`m-0 border-t border-border py-2.5 text-bone md:py-3 ${ultima}`}>{c.valor}</dd>
+                <dt className={`border-t border-border py-3 text-muted md:py-3 ${ultima}`}>{c.nome}</dt>
+                <dd className={`m-0 border-t border-border py-3 text-bone md:py-3 ${ultima}`}>{c.valor}</dd>
               </div>
             )
           })}
@@ -99,7 +99,7 @@ export function PorDentro() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="por-dentro" aria-labelledby="t-dentro" className="mx-auto max-w-[1376px] px-5 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="por-dentro" aria-labelledby="t-dentro" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
       <CabecalhoSecao
         id="t-dentro"
         rotulo="// por dentro"

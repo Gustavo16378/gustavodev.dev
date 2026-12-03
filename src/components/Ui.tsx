@@ -27,7 +27,7 @@ export function Rotulo({ children }: { children: ReactNode }) {
 /** Cabeçalho padrão das seções: rótulo e título à esquerda, texto à direita no computador. */
 export function CabecalhoSecao({ id, rotulo, linhas, texto }: { id: string; rotulo: string; linhas: string[]; texto?: string }) {
   return (
-    <div className="mb-10 grid gap-6 md:mb-14 md:grid-cols-2 md:items-end md:gap-16">
+    <div className="mb-14 grid gap-7 md:mb-14 md:grid-cols-2 md:items-end md:gap-16">
       <div className="flex flex-col gap-5">
         <Rotulo>{rotulo}</Rotulo>
         <TituloSecao id={id} linhas={linhas} />
