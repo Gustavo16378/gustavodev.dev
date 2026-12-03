@@ -1,6 +1,6 @@
 /** Seção da GDEV TECH: a empresa dele. O site dela é quem vende; aqui só apresenta e leva pra lá. */
 export const gdev = {
-  url: 'https://gdev-tech.pages.dev',
+  url: 'https://gdevtech.com.br',
   instagram: 'https://www.instagram.com/gdevtech',
   paragrafos: [
     'Em dezembro de 2026 eu fundei a GDEV TECH, a minha empresa de tecnologia, aqui de Palmas. É por ela que eu atendo empresas e órgãos públicos.',
