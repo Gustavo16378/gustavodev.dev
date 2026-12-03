@@ -12,11 +12,11 @@ interface MenuItemData {
 }
 
 const items: MenuItemData[] = [
+  { id: 'gdev', label: 'GDEV TECH' },
+  { id: 'historia', label: 'história' },
   { id: 'textos', label: 'blog' },
   { id: 'por-dentro', label: 'por dentro' },
   { id: 'laboratorio', label: 'laboratório' },
-  { id: 'gdev', label: 'GDEV TECH' },
-  { id: 'historia', label: 'história' },
   { id: 'contato', label: 'contato' },
 ]
 

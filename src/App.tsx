@@ -24,7 +24,7 @@ const FaixaStack = () => <Faixa palavras={['Java', 'Quarkus', 'Spring Boot', 'Re
 const FaixaCamadas = () => <Faixa contorno palavras={['tela', 'api', 'banco', 'deploy', 'app']} />
 
 /** Seções abaixo da abertura, na ordem da página. Montam uma por quadro (ver App). */
-const SECTIONS = [Textos, PorDentro, Laboratorio, FaixaStack, Stack, Gdev, Historia, Redes, FaixaCamadas, Contato]
+const SECTIONS = [Gdev, Historia, Textos, PorDentro, Laboratorio, FaixaStack, Stack, Redes, FaixaCamadas, Contato]
 
 export default function App() {
   const { open: menuOpen, show: openMenu, hide: closeMenu } = useOverlayState()
@@ -59,7 +59,7 @@ export default function App() {
   return (
     <LenisProvider>
       <a
-        href="#textos"
+        href="#gdev"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10002] focus:bg-acid focus:px-4 focus:py-3 focus:text-bg"
       >
         ir ao conteúdo

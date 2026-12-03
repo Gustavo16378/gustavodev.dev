@@ -1,11 +1,11 @@
 export type SectionId =
   | 'abertura'
+  | 'gdev'
+  | 'historia'
   | 'textos'
   | 'por-dentro'
   | 'laboratorio'
   | 'stack'
-  | 'gdev'
-  | 'historia'
   | 'redes'
   | 'contato'
 
@@ -21,12 +21,12 @@ export interface SectionInfo {
 
 export const sections: SectionInfo[] = [
   { id: 'abertura', label: 'abertura' },
+  { id: 'gdev', clara: true, label: 'GDEV TECH', nav: true },
+  { id: 'historia', label: 'história', nav: true },
   { id: 'textos', clara: true, label: 'blog', nav: true },
   { id: 'por-dentro', label: 'por dentro', nav: true },
   { id: 'laboratorio', clara: true, label: 'laboratório', nav: true },
   { id: 'stack', label: 'stack' },
-  { id: 'gdev', clara: true, label: 'GDEV TECH', nav: true },
-  { id: 'historia', label: 'história', nav: true },
   { id: 'redes', clara: true, label: 'redes' },
   { id: 'contato', label: 'contato' },
 ]

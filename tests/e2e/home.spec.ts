@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SECOES = ['abertura', 'textos', 'por-dentro', 'laboratorio', 'stack', 'gdev', 'historia', 'redes', 'contato']
+const SECOES = ['abertura', 'gdev', 'historia', 'textos', 'por-dentro', 'laboratorio', 'stack', 'redes', 'contato']
 
 /** Abre a home e espera o preloader sair e todas as seções montarem. */
 async function abrir(page: Page) {
