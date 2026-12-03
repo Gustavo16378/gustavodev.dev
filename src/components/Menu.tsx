@@ -17,6 +17,8 @@ const items: MenuItemData[] = [
   { id: 'textos', label: 'blog' },
   { id: 'por-dentro', label: 'por dentro' },
   { id: 'laboratorio', label: 'laboratório' },
+  { id: 'stack', label: 'stack' },
+  { id: 'redes', label: 'redes' },
   { id: 'contato', label: 'contato' },
 ]
 
