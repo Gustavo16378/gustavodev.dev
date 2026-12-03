@@ -50,6 +50,8 @@ test('nenhum texto da página usa travessão', async ({ page }) => {
 })
 
 test('o menu abre e fecha sem pular a página', async ({ page }) => {
+  // no computador largo o menu vira a navegação do topo; o botão aparece do notebook pequeno pra baixo
+  await page.setViewportSize({ width: Math.min(page.viewportSize()!.width, 1100), height: page.viewportSize()!.height })
   await abrir(page)
   await page.evaluate(() => window.scrollTo(0, 1200))
   await page.waitForTimeout(500)
@@ -59,4 +61,27 @@ test('o menu abre e fecha sem pular a página', async ({ page }) => {
   await page.keyboard.press('Escape')
   await page.waitForTimeout(700)
   expect(Math.abs((await page.evaluate(() => window.scrollY)) - antes)).toBeLessThan(4)
+})
+
+test('no computador o topo mostra todas as seções e não tem botão menu', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'só no computador')
+  await abrir(page)
+  const nav = page.getByRole('navigation', { name: 'Seções' })
+  for (const s of ['GDEV TECH', 'história', 'blog', 'por dentro', 'laboratório', 'stack', 'redes', 'contato']) {
+    await expect(nav.getByRole('link', { name: s, exact: true })).toBeVisible()
+  }
+  await expect(page.getByRole('button', { name: 'menu' })).toBeHidden()
+})
+
+test('a barra de rolagem do site acompanha a página e leva até onde se clica', async ({ page }) => {
+  test.skip(test.info().project.name !== 'desktop', 'só com mouse')
+  await abrir(page)
+  const marcador = page.locator('.barra-rolagem-marcador')
+  await expect(marcador).toBeVisible()
+  const topo = await marcador.boundingBox()
+  await page.mouse.click(page.viewportSize()!.width - 6, page.viewportSize()!.height - 20)
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeGreaterThan(1000)
+  await page.waitForTimeout(1500)
+  const depois = await marcador.boundingBox()
+  expect(depois!.y).toBeGreaterThan(topo!.y + 100)
 })
