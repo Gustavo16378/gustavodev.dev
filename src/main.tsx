@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './styles/globals.css'
 import { Grain } from './components/Grain'
 import { Cursor } from './components/Cursor'
+import { BarraRolagem } from './components/BarraRolagem'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('#root não encontrado')
@@ -34,5 +35,6 @@ createRoot(root).render(
         </>
       )}
     </Suspense>
+    <BarraRolagem />
   </StrictMode>,
 )

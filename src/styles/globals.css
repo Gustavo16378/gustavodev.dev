@@ -288,3 +288,60 @@ main > section {
     scale: 1;
   }
 }
+
+/*
+  Barra de rolagem do site (BarraRolagem.tsx): com mouse, a barra cinza do navegador some e entra um trilho
+  fino com o marcador em âmbar. No toque fica a do sistema, que já é discreta e some sozinha.
+*/
+.barra-rolagem {
+  display: none;
+}
+@media (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  .barra-rolagem {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    z-index: calc(var(--z-hud) + 1);
+    cursor: pointer;
+  }
+  .barra-rolagem::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 4px;
+    width: 1px;
+    background: color-mix(in srgb, #a89d92 28%, transparent);
+  }
+  .barra-rolagem-marcador {
+    position: absolute;
+    top: 0;
+    right: 3px;
+    width: 3px;
+    background: #ff8a1f;
+    cursor: grab;
+    will-change: transform;
+    transition:
+      width 0.2s ease,
+      right 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .barra-rolagem:hover .barra-rolagem-marcador,
+  .barra-rolagem[data-ativo] .barra-rolagem-marcador {
+    width: 6px;
+    right: 1.5px;
+    box-shadow: 0 0 12px 1px color-mix(in srgb, #ff8a1f 45%, transparent);
+  }
+  .barra-rolagem[data-ativo] .barra-rolagem-marcador {
+    cursor: grabbing;
+  }
+}
