@@ -53,23 +53,21 @@ export function Hud({ menuOpen, onMenu, onRecruiter, sectionsReady }: HudProps) 
     return () => gsap.ticker.remove(tick)
   }, [])
 
-  // Seção atual: a que cruza o meio da tela.
+  // Seção atual: a última cujo topo já passou do meio da tela. Calculado a cada rolagem, então um pulo
+  // grande (menu, link) ou uma faixa entre seções não deixa o contador preso na seção errada.
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      sections.forEach((s, i) => {
-        const el = document.getElementById(s.id)
-        if (!el) return
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 50%',
-          end: 'bottom 50%',
-          onToggle: (self) => {
-            if (self.isActive) setActive(i)
-          },
-        })
+    const els = sections.map((s) => document.getElementById(s.id))
+    const atualizar = () => {
+      const meio = window.innerHeight / 2
+      let atual = 0
+      els.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= meio) atual = i
       })
-    })
-    return () => ctx.revert()
+      setActive(atual)
+    }
+    atualizar()
+    const st = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: atualizar, onRefresh: atualizar })
+    return () => st.kill()
   }, [sectionsReady])
 
   useEffect(() => {
