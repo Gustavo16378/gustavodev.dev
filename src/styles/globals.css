@@ -167,7 +167,8 @@ html.has-cursor * {
   --c-border: #d9cfc2;
   --c-edge: #b3a698;
   --c-soft: #3a332d;
-  --c-acid: #b45200;
+  /* âmbar escurecido pra passar no contraste mínimo (4,5:1) também nos cartões e faixas claras */
+  --c-acid: #9c4700;
   --c-deep: #e4dbce;
   --c-shell: #2a2420;
   --grid-line: color-mix(in srgb, #b45200 7%, transparent);
