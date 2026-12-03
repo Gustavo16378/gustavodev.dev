@@ -15,7 +15,10 @@ export interface Capa {
   linhas: string[]
   /** índice da linha pintada de âmbar */
   destaque?: number
-  claro?: boolean
+  /** etiqueta âmbar no pé da capa: a ideia central em poucas palavras */
+  etiqueta: string
+  /** qual foto entra na capa */
+  foto: 'mao' | 'maos'
 }
 
 export interface Post {
@@ -46,7 +49,13 @@ export const posts: Post[] = [
     data: '2026-11-30',
     temas: ['mensageria', 'banco de dados'],
     linkedin: li('7533155602907230208'),
-    capa: { rotulo: 'mensageria · outbox', linhas: ['O evento', 'vai chegar', 'duas vezes.'], destaque: 2 },
+    capa: {
+      rotulo: 'mensageria · outbox',
+      linhas: ['O evento', 'vai chegar', 'duas vezes.'],
+      destaque: 2,
+      etiqueta: 'o consumidor tem que aguentar',
+      foto: 'mao',
+    },
     corpo: [
       'Depois do post sobre chamada HTTP dentro de @Transactional, a pergunta que mais apareceu nos comentários foi sobre o outro lado da história. Tudo bem gravar o evento numa outbox, mas o que acontece quando ele chega duas vezes no consumidor?',
       'E ele vai chegar, e é mais comum do que parece. RabbitMQ, Kafka e a maioria dos brokers trabalham com entrega pelo menos uma vez. Se o consumidor cair depois de processar e antes de confirmar a mensagem, ela volta pra fila. Se a outbox publicar e o processo morrer antes de marcar a linha como enviada, ela sai de novo. E isso não é bug, na verdade faz parte do contrato do broker.',
@@ -65,7 +74,13 @@ export const posts: Post[] = [
     temas: ['transação', 'spring boot'],
     linkedin: li('7532067173104574464'),
     maisLido: true,
-    capa: { rotulo: 'spring boot · transação', linhas: ['HTTP dentro de', '@Transactional'], destaque: 1 },
+    capa: {
+      rotulo: 'spring boot · transação',
+      linhas: ['HTTP dentro de', '@Transactional'],
+      destaque: 1,
+      etiqueta: 'a conexão do banco fica presa',
+      foto: 'maos',
+    },
     corpo: [
       'Uma das coisas que mais vejo derrubar sistema em produção não é bug de regra de negócio. É chamada HTTP dentro de @Transactional.',
       'O código parece inofensivo. O método salva o pedido, chama a API de pagamento e depois atualiza o status. Tudo dentro da mesma transação, porque assim, se algo falhar, o banco desfaz tudo.',
@@ -126,7 +141,13 @@ export const posts: Post[] = [
     data: '2026-11-23',
     temas: ['banco de dados', 'lgpd'],
     linkedin: li('7530712655565824000'),
-    capa: { rotulo: 'postgresql · soft delete', linhas: ['deleted_at', 'em toda tabela?'], destaque: 0, claro: true },
+    capa: {
+      rotulo: 'postgresql · soft delete',
+      linhas: ['deleted_at', 'em toda tabela?'],
+      destaque: 0,
+      etiqueta: 'quase nenhum projeto precisa',
+      foto: 'mao',
+    },
     corpo: [
       'Quase todo projeto que eu pego tem uma coluna deleted_at. E quase nenhum precisava dela.',
       'O soft delete parece a escolha segura. Em vez de apagar o registro, você marca como excluído e, se alguém apagar sem querer, dá pra recuperar. Só que essa segurança cobra um preço que aparece aos poucos.',
@@ -146,7 +167,13 @@ export const posts: Post[] = [
     data: '2026-11-20',
     temas: ['carreira', 'ia'],
     linkedin: li('7529581578273075200'),
-    capa: { rotulo: 'carreira · ia', linhas: ['A vaga de', 'júnior não', 'vai voltar.'], destaque: 1 },
+    capa: {
+      rotulo: 'carreira · ia',
+      linhas: ['A vaga de', 'júnior não', 'vai voltar.'],
+      destaque: 1,
+      etiqueta: 'não é crise, é a função',
+      foto: 'maos',
+    },
     corpo: [
       'A vaga de júnior não vai voltar.',
       'E não estou falando de crise ou de mercado fraco. Estou falando da função.',
@@ -167,7 +194,13 @@ export const posts: Post[] = [
     data: '2026-11-16',
     temas: ['arquitetura'],
     linkedin: li('7528164429629304832'),
-    capa: { rotulo: 'engenharia de software', linhas: ['Refatoração', 'demorada começa', 'no primeiro commit.'], destaque: 2 },
+    capa: {
+      rotulo: 'engenharia de software',
+      linhas: ['Refatoração', 'demorada começa', 'no primeiro commit.'],
+      destaque: 2,
+      etiqueta: 'código feito só pra rodar',
+      foto: 'mao',
+    },
     corpo: [
       'Refatoração que demora dias pra terminar quase sempre tem o mesmo motivo. O código foi feito só pra rodar.',
       'Alguém foi amontoando código sem pensar em estrutura, sem olhar pros requisitos, sem uma base pra seguir. Na hora funcionou. O problema aparece quando alguém precisa mexer.',
@@ -187,7 +220,13 @@ export const posts: Post[] = [
     data: '2026-11-12',
     temas: ['concorrência', 'banco de dados'],
     linkedin: li('7526658370158735360'),
-    capa: { rotulo: 'lock otimista · jpa', linhas: ['Duas pessoas', 'salvaram.', 'Uma sobreviveu.'], destaque: 2 },
+    capa: {
+      rotulo: 'lock otimista · jpa',
+      linhas: ['Duas pessoas', 'salvaram.', 'Uma sobreviveu.'],
+      destaque: 2,
+      etiqueta: 'where id = ? and versao = ?',
+      foto: 'maos',
+    },
     corpo: [
       'Duas pessoas abrem o mesmo cadastro no painel. Uma muda o telefone, a outra muda o endereço. As duas clicam em salvar.',
       'Resultado? Só uma alteração sobrevive. A outra some, sem erro, sem aviso, sem ninguém perceber.',
@@ -238,7 +277,13 @@ export const posts: Post[] = [
     data: '2026-10-30',
     temas: ['segurança'],
     linkedin: li('7521972812014678016'),
-    capa: { rotulo: 'segurança · aleatoriedade', linhas: ['Computador', 'não sabe', 'sortear.'], destaque: 2 },
+    capa: {
+      rotulo: 'segurança · aleatoriedade',
+      linhas: ['Computador', 'não sabe', 'sortear.'],
+      destaque: 2,
+      etiqueta: 'o que o Minecraft me ensinou',
+      foto: 'mao',
+    },
     corpo: [
       'Passei mais de 8 mil horas no Minecraft e só agora entendi como o jogo decide para onde voa o bloco que eu quebro.',
       'Todos nós sabemos que o computador não sabe sortear. Ele só sabe fazer conta. Quando um jogo precisa de algo "aleatório", ele usa uma fórmula que pega o número anterior, multiplica por um valor enorme, soma outro e fica com o resto de uma divisão. É um pouco complicado, mas de fato funciona e o resultado parece aleatório. Mas tem um problema... é totalmente previsível para quem conhece o primeiro número da sequência.',
@@ -258,7 +303,13 @@ export const posts: Post[] = [
     data: '2026-10-29',
     temas: ['mensageria', 'idempotência'],
     linkedin: li('7521620222701826048'),
-    capa: { rotulo: 'mensageria · rabbitmq', linhas: ['Retry sem', 'idempotência', 'duplica mensagem.'], destaque: 2 },
+    capa: {
+      rotulo: 'mensageria · rabbitmq',
+      linhas: ['Retry sem', 'idempotência', 'duplica mensagem.'],
+      destaque: 2,
+      etiqueta: 'a mensagem vai chegar duas vezes',
+      foto: 'maos',
+    },
     corpo: [
       'Colocar retry no consumidor da fila parece resolver o problema de falha, mas abre outro que pouca gente lembra, a mensagem duplicada.',
       'O RabbitMQ garante que a mensagem vai ser entregue pelo menos uma vez, e não exatamente uma vez. Se o consumidor processa a mensagem e cai antes de mandar o ack, o broker entende que deu errado e entrega de novo. Aí o cliente recebe o mesmo e-mail duas vezes, a cobrança roda duas vezes, o pedido é criado duplicado.',
@@ -288,7 +339,13 @@ export const posts: Post[] = [
     data: '2026-10-28',
     temas: ['banco de dados', 'performance'],
     linkedin: li('7521223121077575680'),
-    capa: { rotulo: 'spring boot · quarkus · postgresql', linhas: ['Escalar a API', 'não escala', 'o banco.'], destaque: 2, claro: true },
+    capa: {
+      rotulo: 'spring boot · quarkus · postgresql',
+      linhas: ['Escalar a API', 'não escala', 'o banco.'],
+      destaque: 2,
+      etiqueta: '10 conexões por instância',
+      foto: 'mao',
+    },
     corpo: [
       'Esses dias, numa conversa nos comentários sobre pool de conexões, caiu uma ficha que eu nunca tinha parado pra pensar direito. E acho que muita gente também nunca parou.',
       'Por padrão, o Spring Boot usa o HikariCP com até 10 conexões por instância. No Quarkus esse padrão é 20. Olhando assim parece pouco, o problema é quando você multiplica.',
@@ -311,7 +368,13 @@ export const posts: Post[] = [
     data: '2026-10-26',
     temas: ['carreira', 'front-end'],
     linkedin: li('7520475357821423616'),
-    capa: { rotulo: 'java · angular · react', linhas: ['Por que a vaga', 'Java pede', 'Angular?'], destaque: 2 },
+    capa: {
+      rotulo: 'java · angular · react',
+      linhas: ['Por que a vaga', 'Java pede', 'Angular?'],
+      destaque: 2,
+      etiqueta: 'Java no back, Angular no front',
+      foto: 'maos',
+    },
     corpo: [
       'Nas últimas semanas me candidatei a várias vagas full-stack com Java no back. Quase todas pediam Angular no front, e eu trabalho com React. Fui entender o motivo e faz bastante sentido.',
       'Quem mais contrata Java full-stack são empresas grandes e consultorias que atendem banco, seguradora e governo. Muitos desses sistemas tiveram o front padronizado entre 2016 e 2019, quando o Angular novo foi lançado, e continuam em produção até hoje.',
@@ -329,7 +392,13 @@ export const posts: Post[] = [
     data: '2026-10-25',
     temas: ['front-end'],
     linkedin: li('7520197056444035072'),
-    capa: { rotulo: 'front-end · gsap', linhas: ['Física na', 'interface sem', 'matter.js.'], destaque: 2, claro: true },
+    capa: {
+      rotulo: 'front-end · gsap',
+      linhas: ['Física na', 'interface sem', 'matter.js.'],
+      destaque: 2,
+      etiqueta: 'sem matter.js, só GSAP',
+      foto: 'mao',
+    },
     corpo: [
       'Quase todo mundo que quer colocar física num site começa instalando matter.js. No meu portfólio eu fiz o caminho contrário e usei só GSAP.',
       'Quando a gente pensa em física na web, a primeira coisa que vem é matter.js ou Three.js. Só que pra interação de interface você quase nunca precisa simular um mundo inteiro. Você precisa que o elemento tenha peso, continue o movimento depois que solta e volte pro lugar de um jeito que pareça natural.',
@@ -357,7 +426,13 @@ export const posts: Post[] = [
     data: '2026-10-22',
     temas: ['história'],
     linkedin: li('7519062661125414912'),
-    capa: { rotulo: 'história · computação', linhas: ['Um pipeline', 'em 1944,', 'com cartão de papel.'], destaque: 1 },
+    capa: {
+      rotulo: 'história · computação',
+      linhas: ['Um pipeline', 'em 1944,', 'com cartão de papel.'],
+      destaque: 1,
+      etiqueta: 'uma história de Los Alamos',
+      foto: 'maos',
+    },
     corpo: [
       'Tô estudando física de novo e lembrei o quanto é bom observar o mundo e tentar entender como as coisas funcionam. E aí fui parar numa história de Los Alamos que eu não conhecia e que tem tudo a ver com o que a gente faz no dia a dia.',
       'Em 1944, no Projeto Manhattan, ainda não existia computador como a gente conhece. Os cálculos da bomba eram feitos por pessoas, a maioria mulheres, muitas delas esposas dos cientistas, usando calculadoras mecânicas do tamanho de uma máquina de escrever. Cada uma cuidava de uma parte da conta e passava pra próxima.',
@@ -379,7 +454,13 @@ export const posts: Post[] = [
     data: '2026-10-17',
     temas: ['ia', 'carreira'],
     linkedin: li('7517308935398223872'),
-    capa: { rotulo: 'ia · desenvolvimento', linhas: ['Primeiro a spec.', 'Depois', 'o agente.'], destaque: 0, claro: true },
+    capa: {
+      rotulo: 'ia · desenvolvimento',
+      linhas: ['Primeiro a spec.', 'Depois', 'o agente.'],
+      destaque: 0,
+      etiqueta: 'spec, skills e MCPs',
+      foto: 'mao',
+    },
     corpo: [
       'Essa semana eu tava olhando vagas de dev Java pleno e uma coisa me chamou atenção. Duas vagas da mesma empresa pediam Spec-Driven Development, GitHub Copilot, Skills e MCPs nos requisitos obrigatórios, do lado de Spring Boot e testes.',
       'Eu já trabalho desse jeito faz uns meses, então resolvi contar o que mudou na prática pra mim.',
@@ -397,7 +478,13 @@ export const posts: Post[] = [
     data: '2026-10-14',
     temas: ['java', 'performance'],
     linkedin: li('7516138752805740545'),
-    capa: { rotulo: 'java 21 · java 25', linhas: ['CPU em 10%.', 'API travada.', 'Pinning.'], destaque: 2 },
+    capa: {
+      rotulo: 'java 21 · java 25',
+      linhas: ['CPU em 10%.', 'API travada.', 'Pinning.'],
+      destaque: 2,
+      etiqueta: 'virtual threads + synchronized',
+      foto: 'maos',
+    },
     corpo: [
       'Sua API está com virtual threads, a CPU está em 10% e mesmo assim tudo travado. Como isso acontece?',
       'Um tempo atrás eu falei aqui que, com virtual threads, o Java finalmente parou de deixar o garçom preso na mesa esperando o cliente comer. Só que tem um detalhe que eu não contei. Em algumas situações o garçom ainda fica preso, e isso tem nome, pinning.',
@@ -420,7 +507,13 @@ export const posts: Post[] = [
     data: '2026-10-13',
     temas: ['java', 'banco de dados', 'performance'],
     linkedin: li('7515898408797241344'),
-    capa: { rotulo: 'hibernate · jpa', linhas: ['201 queries', 'pra montar', 'uma lista.'], destaque: 0, claro: true },
+    capa: {
+      rotulo: 'hibernate · jpa',
+      linhas: ['201 queries', 'pra montar', 'uma lista.'],
+      destaque: 0,
+      etiqueta: 'passou em todos os testes',
+      foto: 'mao',
+    },
     corpo: [
       'Seu endpoint passou em todos os testes. Aí sobe pra produção e ele faz 201 queries pra montar UMA lista kkkkk',
       'Isso tem nome: N+1. E na minha visão é um dos bugs de performance mais comuns em API Java com Hibernate, justamente porque no seu ambiente ele simplesmente não aparece.',
