@@ -35,23 +35,25 @@ export function Historia() {
       className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[clamp(96px,16svh,200px)]"
     >
       <Fundo brilho={[20, 35]} />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-[72px]">
-        <div className="flex flex-col gap-5">
+      {/* Computador: a foto ocupa a coluna da esquerda inteira e o título sobe pra coluna do texto,
+          então nenhum dos dois empurra o outro pra baixo. Celular: título, foto e texto, nessa ordem. */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-[0.8fr_1.2fr] md:grid-rows-[auto_1fr] md:gap-x-[72px] md:gap-y-10">
+        <div className="flex flex-col gap-5 md:col-start-2 md:row-start-1">
           <Rotulo>// minha história</Rotulo>
           <TituloSecao id="t-hist" linhas={['Minha', 'história']} />
-          <img
-            data-revelar
-            src="/foto/maos-juntas-sem-fundo.webp"
-            srcSet="/foto/maos-juntas-sem-fundo-640.webp 640w, /foto/maos-juntas-sem-fundo.webp 823w"
-            sizes="(min-width: 768px) 440px, 100vw"
-            alt="Gustavo com as mãos juntas, olhando pra câmera"
-            width={823}
-            height={1052}
-            loading="lazy"
-            className="mt-1 block h-auto w-full max-w-[400px] md:mt-3 md:max-w-[440px]"
-          />
         </div>
-        <div className="flex flex-col gap-8 md:gap-9 md:pt-10">
+        <img
+          data-revelar
+          src="/foto/maos-juntas-sem-fundo.webp"
+          srcSet="/foto/maos-juntas-sem-fundo-640.webp 640w, /foto/maos-juntas-sem-fundo.webp 823w"
+          sizes="(min-width: 768px) 440px, 100vw"
+          alt="Gustavo com as mãos juntas, olhando pra câmera"
+          width={823}
+          height={1052}
+          loading="lazy"
+          className="mt-1 block h-auto w-full max-w-[400px] md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0 md:max-w-[440px] md:self-end md:justify-self-start md:[mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+        />
+        <div className="flex flex-col gap-8 md:col-start-2 md:row-start-2 md:gap-9">
           <div className="flex flex-col gap-5 md:gap-[18px]">
             {historia.map((p, i) => (
               <p
@@ -75,7 +77,7 @@ export function Historia() {
       </div>
       {/* Linha do tempo: no celular uma faixa que desliza pro lado; no computador uma trilha de ponta a ponta,
           que vai se acendendo em âmbar enquanto a seção passa. */}
-      <div data-revelar className="-mx-6 mt-12 md:mx-0 md:mt-[clamp(56px,9svh,104px)]">
+      <div data-revelar className="-mx-6 mt-12 md:mx-0 md:mt-12">
         <p className="m-0 flex justify-between px-6 pb-4 font-mono text-[11px] text-muted md:px-0 md:pb-8 md:text-xs">
           <span>linha do tempo</span>
           <span aria-hidden className="md:hidden">
