@@ -27,23 +27,29 @@ export function paginasBlog(): Plugin {
           arquivo: 'blog.html',
           url: '/blog',
           titulo: 'Blog · Gustavo Barbosa Lima',
-          descricao: 'Textos sobre back-end, arquitetura, banco de dados e carreira, a partir do que aparece em projeto de verdade.',
+          descricao: 'Artigos sobre back-end, arquitetura, banco de dados e carreira, a partir do que aparece em projeto de verdade.',
+          imagem: undefined as Imagem | undefined,
         },
         ...posts.map((p) => ({
           arquivo: `blog/${p.slug}.html`,
           url: `/blog/${p.slug}`,
           titulo: `${p.titulo} · Gustavo Barbosa Lima`,
           descricao: p.resumo,
+          imagem: { url: `${DOMINIO}/capas/${p.slug}.jpg`, alt: `Card do post: ${p.titulo}` },
         })),
       ]
       for (const pg of paginas) {
         const destino = join(saida, pg.arquivo)
         await mkdir(dirname(destino), { recursive: true })
-        await writeFile(destino, montar(modelo, pg.titulo, pg.descricao, DOMINIO + pg.url))
+        await writeFile(destino, montar(modelo, pg.titulo, pg.descricao, DOMINIO + pg.url, pg.imagem))
       }
 
       const hoje = new Date().toISOString().slice(0, 10)
-      const urls = [{ loc: '/', mod: hoje }, { loc: '/blog', mod: posts[0].data }, ...posts.map((p) => ({ loc: `/blog/${p.slug}`, mod: p.data }))]
+      const urls = [
+        { loc: '/', mod: hoje },
+        { loc: '/blog', mod: posts[0].data },
+        ...posts.map((p) => ({ loc: `/blog/${p.slug}`, mod: p.data })),
+      ]
       await writeFile(
         join(saida, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -62,7 +68,13 @@ function trocar(html: string, padrao: RegExp, nova: string) {
   return html.replace(padrao, nova)
 }
 
-function montar(modelo: string, titulo: string, descricao: string, url: string) {
+/** Imagem da prévia do link: o card do post (1080x1350); sem ela, fica a do site. */
+interface Imagem {
+  url: string
+  alt: string
+}
+
+function montar(modelo: string, titulo: string, descricao: string, url: string, imagem?: Imagem) {
   const t = atributo(titulo)
   const d = atributo(descricao)
   let html = modelo
@@ -75,5 +87,17 @@ function montar(modelo: string, titulo: string, descricao: string, url: string) 
   html = trocar(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${d}" />`)
   html = trocar(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${t}" />`)
   html = trocar(html, /<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${d}" />`)
+  if (imagem) {
+    const src = atributo(imagem.url)
+    html = trocar(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${src}" />`)
+    html = trocar(html, /<meta property="og:image:width" content="[^"]*" \/>/, `<meta property="og:image:width" content="1080" />`)
+    html = trocar(html, /<meta property="og:image:height" content="[^"]*" \/>/, `<meta property="og:image:height" content="1350" />`)
+    html = trocar(
+      html,
+      /<meta property="og:image:alt" content="[^"]*" \/>/,
+      `<meta property="og:image:alt" content="${atributo(imagem.alt)}" />`,
+    )
+    html = trocar(html, /<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${src}" />`)
+  }
   return html
 }
