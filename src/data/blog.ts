@@ -1,5 +1,6 @@
 /**
- * O blog: os textos que eu publiquei no LinkedIn, do jeito que saíram, só sem as hashtags.
+ * O blog: cada artigo começa no texto que eu publiquei no LinkedIn, do jeito que saiu (só sem as hashtags),
+ * e pode ir mais fundo aqui, com o que não coube lá (`aprofundamento` e `referencias`).
  * Cada um ganha uma página em /blog/<slug> e uma capa desenhada em código (CapaPost)
  * com a mesma manchete do card que foi junto no post.
  *
@@ -28,6 +29,10 @@ export interface Post {
   maisLido?: boolean
   capa: Capa
   corpo: Bloco[]
+  /** o que não coube no LinkedIn: explicação mais funda, código e exemplos */
+  aprofundamento?: Bloco[]
+  /** fontes e leituras, de fora ou do próprio blog (href começando com /blog/) */
+  referencias?: { titulo: string; href: string }[]
 }
 
 const li = (id: string) => `https://www.linkedin.com/feed/update/urn:li:activity:${id}/`
@@ -69,6 +74,49 @@ export const posts: Post[] = [
       'O que tenho feito nos meus projetos é separar as duas coisas. A transação fica curta e só mexe no banco. A chamada externa acontece depois do commit, com @TransactionalEventListener na fase AFTER_COMMIT, ou passa por uma tabela de outbox quando o evento não pode se perder. Quando existe fila no meio, o consumidor precisa ser idempotente, porque a mensagem pode chegar mais de uma vez.',
       'Dá mais trabalho no começo, mas o comportamento em falha fica previsível, e é isso que importa quando uma integração cai em produção.',
       'Nos projetos de vocês, chamada externa dentro de transação é proibida ou ainda passa no code review?',
+    ],
+    aprofundamento: [
+      { titulo: 'O código que dá problema' },
+      'Na maioria das vezes ele aparece assim. Tudo num método só, com a anotação em cima.',
+      {
+        codigo:
+          '@Transactional\npublic void finalizar(Pedido pedido) {\n    pedidoRepository.save(pedido);\n    var pagamento = pagamentoClient.cobrar(pedido); // a conexão do banco fica presa aqui\n    pedido.marcarComoPago(pagamento.id());\n}',
+      },
+      'Do começo do método até o commit, a transação segura uma conexão do pool. A chamada de pagamento acontece no meio desse caminho, então o tempo que a API externa leva pra responder vira tempo de conexão presa. Com 10 conexões no pool (o padrão do HikariCP no Spring Boot), bastam 10 pedidos esperando o provedor pra ninguém mais conseguir falar com o banco.',
+      'E tem um agravante. Vários clientes HTTP do Java vêm sem timeout de leitura por padrão, ou seja, esperam pra sempre. Se o provedor travar, a conexão do banco trava junto.',
+      { titulo: 'Separando a transação da chamada externa' },
+      'O primeiro passo é deixar a transação só com o que é do banco e mandar a chamada externa pra depois do commit.',
+      {
+        codigo:
+          '@Transactional\npublic void finalizar(Pedido pedido) {\n    pedidoRepository.save(pedido);\n    eventos.publishEvent(new PedidoCriado(pedido.getId()));\n}\n\n@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)\npublic void cobrar(PedidoCriado evento) {\n    pagamentoClient.cobrar(evento.pedidoId());\n}',
+      },
+      'O listener só roda se o commit deu certo, então não existe mais cobrança de pedido que não foi salvo. E a conexão volta pro pool antes da chamada externa começar.',
+      'Só que isso ainda tem um buraco. Se a aplicação cair entre o commit e a chamada, o evento se perde, porque ele só existia na memória.',
+      { titulo: 'Quando o evento não pode se perder' },
+      'Aí entra a outbox. Em vez de guardar o evento na memória, ele vira uma linha numa tabela, salva na mesma transação do pedido. Ou os dois ficam gravados, ou nenhum fica.',
+      {
+        codigo:
+          'CREATE TABLE outbox (\n    id         UUID PRIMARY KEY,\n    tipo       TEXT NOT NULL,\n    payload    JSONB NOT NULL,\n    criado_em  TIMESTAMPTZ NOT NULL DEFAULT now(),\n    enviado_em TIMESTAMPTZ\n);',
+      },
+      'Um processo separado lê as linhas que ainda não foram enviadas, publica na fila ou chama a API, e marca como enviadas. Se ele cair depois de publicar e antes de marcar, a mensagem sai de novo. Por isso o consumidor do outro lado precisa aguentar receber a mesma mensagem duas vezes, que é o assunto do artigo sobre evento duplicado.',
+      { titulo: 'O que eu sempre configuro' },
+      {
+        lista: [
+          'Timeout de conexão e de leitura em todo cliente HTTP, com um valor que faça sentido pra API do outro lado',
+          'Transação curta, só com leitura e escrita no banco',
+          'Chamada externa depois do commit, com AFTER_COMMIT ou outbox, dependendo de quanto custa perder o evento',
+          'Consumidor idempotente sempre que tiver fila no meio',
+        ],
+      },
+    ],
+    referencias: [
+      { titulo: 'O evento vai chegar duas vezes no consumidor (aqui no blog)', href: '/blog/evento-duplicado-no-consumidor' },
+      {
+        titulo: 'Spring Framework: eventos ligados à transação',
+        href: 'https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html',
+      },
+      { titulo: 'microservices.io: Transactional Outbox', href: 'https://microservices.io/patterns/data/transactional-outbox.html' },
+      { titulo: 'HikariCP: sobre o tamanho do pool', href: 'https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing' },
     ],
   },
   {
@@ -153,12 +201,40 @@ export const posts: Post[] = [
       'E o detalhe que quase ninguém cuida é o que acontece depois do 409. Mostrar só "tente novamente" faz a pessoa perder tudo que digitou. O certo é recarregar a versão nova e mostrar o que mudou, pra ela decidir.',
       'Já perderam dado em produção por causa de duas pessoas editando a mesma coisa? Como vocês resolveram?',
     ],
+    aprofundamento: [
+      { titulo: 'Na entidade' },
+      'No Java, o lock otimista é um campo a mais na entidade.',
+      {
+        codigo:
+          '@Entity\npublic class Item {\n    @Id\n    private Long id;\n    private String titulo;\n\n    @Version\n    private Long versao;\n}',
+      },
+      'Com o @Version, todo update que o Hibernate gera já leva a versão no WHERE e soma 1 nela. Se nenhuma linha mudar, ele lança OptimisticLockException, que no Spring chega como ObjectOptimisticLockingFailureException.',
+      { titulo: 'O detalhe que pouca gente percebe numa API' },
+      'Numa API REST, cada requisição busca a entidade de novo no banco. Então, quando o segundo PUT chega, o Hibernate carrega a versão mais nova e o update passa, porque a versão que ele tem em mãos é a atual. O @Version sozinho protege a transação, mas não protege o que a pessoa viu na tela minutos antes.',
+      'Pra proteger de verdade, o front precisa mandar de volta a versão que recebeu quando abriu o item, e a API compara antes de salvar.',
+      {
+        codigo:
+          '@PutMapping("/itens/{id}")\npublic ItemDto atualizar(@PathVariable Long id, @RequestBody AtualizarItem req) {\n    var item = repo.findById(id).orElseThrow();\n    if (!item.getVersao().equals(req.versao())) {\n        throw new ResponseStatusException(HttpStatus.CONFLICT);\n    }\n    item.setTitulo(req.titulo());\n    return ItemDto.de(repo.save(item));\n}',
+      },
+      'No painel da ONG, que é em TypeScript com banco D1, ficou o mesmo comando do post, conferindo quantas linhas mudaram.',
+      {
+        codigo:
+          "const r = await db\n  .prepare('UPDATE item SET titulo = ?, versao = versao + 1 WHERE id = ? AND versao = ?')\n  .bind(titulo, id, versao)\n  .run()\n\nif (r.meta.changes === 0) {\n  return Response.json({ erro: 'conflito' }, { status: 409 })\n}",
+      },
+      { titulo: 'O jeito do próprio HTTP' },
+      'O HTTP já tem uma forma padrão de fazer isso. A API devolve a versão no cabeçalho ETag quando a tela abre o item, e o front manda o mesmo valor no If-Match na hora de salvar. Se não bater, a resposta é 412 Precondition Failed. Funciona igual e deixa o corpo da requisição só com os dados.',
+      { titulo: 'Quando usar o lock pessimista' },
+      'O lock pessimista (SELECT ... FOR UPDATE) trava a linha até a transação acabar. Ele faz sentido quando o conflito é comum e a operação é curta, como baixar estoque num pedido. Pra edição em tela, em que a pessoa pode demorar minutos, o otimista continua sendo o certo.',
+    ],
+    referencias: [
+      { titulo: 'Martin Fowler: Optimistic Offline Lock', href: 'https://martinfowler.com/eaaCatalog/optimisticOfflineLock.html' },
+      { titulo: 'MDN: cabeçalho If-Match', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Match' },
+    ],
   },
   {
     slug: 'computador-nao-sabe-sortear',
     titulo: 'Computador não sabe sortear',
-    resumo:
-      'Passei mais de 8 mil horas no Minecraft e só agora entendi como o jogo decide para onde voa o bloco que eu quebro.',
+    resumo: 'Passei mais de 8 mil horas no Minecraft e só agora entendi como o jogo decide para onde voa o bloco que eu quebro.',
     data: '2026-10-30',
     temas: ['segurança'],
     linkedin: li('7521972812014678016'),
@@ -277,8 +353,7 @@ export const posts: Post[] = [
   {
     slug: 'pipeline-em-1944',
     titulo: 'Um pipeline em 1944, com cartão de papel',
-    resumo:
-      'Uma história de Los Alamos que eu não conhecia e que tem tudo a ver com o que a gente faz no dia a dia.',
+    resumo: 'Uma história de Los Alamos que eu não conhecia e que tem tudo a ver com o que a gente faz no dia a dia.',
     data: '2026-10-22',
     temas: ['história'],
     linkedin: li('7519062661125414912'),
@@ -318,8 +393,7 @@ export const posts: Post[] = [
   {
     slug: 'virtual-threads-pinning',
     titulo: 'Virtual threads e o garçom que não larga a mesa',
-    resumo:
-      'Sua API está com virtual threads, a CPU está em 10% e mesmo assim tudo travado. Como isso acontece?',
+    resumo: 'Sua API está com virtual threads, a CPU está em 10% e mesmo assim tudo travado. Como isso acontece?',
     data: '2026-10-14',
     temas: ['java', 'performance'],
     linkedin: li('7516138752805740545'),
@@ -363,6 +437,39 @@ export const posts: Post[] = [
       'Agora, o que NÃO resolve: trocar pra EAGER. Você só muda o problema de lugar, porque agora toda consulta carrega o cliente junto, precisando ou não. E dependendo de como você busca, o N+1 continua lá do mesmo jeito.',
       'Ou seja... o Hibernate não é lento. Ele faz exatamente o que você pediu. O problema é que você pediu 201 vezes.',
     ],
+    aprofundamento: [
+      { titulo: 'Como fica cada solução no código' },
+      'JOIN FETCH na consulta, quando a tela sempre precisa do cliente junto:',
+      {
+        codigo:
+          '@Query("select p from Pedido p join fetch p.cliente where p.status = :status")\nList<Pedido> listarComCliente(Status status);',
+      },
+      'O mesmo efeito com @EntityGraph, sem escrever a consulta:',
+      { codigo: '@EntityGraph(attributePaths = "cliente")\nList<Pedido> findByStatus(Status status);' },
+      'Batch size, que vale pro projeto inteiro e troca as 200 idas por poucas consultas com IN:',
+      { codigo: 'spring.jpa.properties.hibernate.default_batch_fetch_size=50' },
+      'E a projeção em DTO, que busca só o que a tela mostra:',
+      {
+        codigo:
+          'public record PedidoResumo(Long id, String nomeCliente) {}\n\n@Query("select new com.exemplo.PedidoResumo(p.id, c.nome) from Pedido p join p.cliente c")\nList<PedidoResumo> listarResumo();',
+      },
+      { titulo: 'O aviso da paginação' },
+      'Quando o JOIN FETCH é numa coleção (um pedido com vários itens) e a consulta é paginada, o Hibernate não consegue paginar no banco, porque cada pedido vira várias linhas. Ele traz tudo e pagina em memória, e avisa no log com o código HHH90003004. Com milhares de pedidos, isso vira um problema de memória.',
+      'O caminho é paginar em duas etapas. Primeiro busca só os IDs da página, depois busca os pedidos desses IDs com o fetch.',
+      {
+        codigo:
+          '@Query("select p.id from Pedido p order by p.criadoEm desc")\nPage<Long> idsDaPagina(Pageable pagina);\n\n@Query("select distinct p from Pedido p join fetch p.itens where p.id in :ids")\nList<Pedido> comItens(List<Long> ids);',
+      },
+      { titulo: 'Pra não voltar' },
+      'Ligar o log de SQL resolve na hora, mas não impede o problema de voltar no próximo endpoint. O que funciona melhor é um teste que conta as queries. Com uma biblioteca como o datasource-proxy dá pra contar quantos SELECT um endpoint fez e falhar o teste quando o número passa do esperado.',
+    ],
+    referencias: [
+      { titulo: 'Vlad Mihalcea: o problema do N+1', href: 'https://vladmihalcea.com/n-plus-1-query-problem/' },
+      {
+        titulo: 'Spring Data JPA: Entity Graph',
+        href: 'https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html#jpa.entity-graph',
+      },
+    ],
   },
 ]
 
@@ -374,12 +481,15 @@ export const temas = (() => {
 })()
 
 export const minutosDeLeitura = (p: Post) => {
-  const palavras = p.corpo
+  const palavras = [...p.corpo, ...(p.aprofundamento ?? [])]
     .map((b) => (typeof b === 'string' ? b : 'titulo' in b ? b.titulo : 'codigo' in b ? b.codigo : b.lista.join(' ')))
     .join(' ')
     .split(/\s+/).length
   return Math.max(1, Math.ceil(palavras / 200))
 }
+
+/** Tem a parte que vai além do post do LinkedIn. */
+export const versaoCompleta = (p: Post) => (p.aprofundamento?.length ?? 0) > 0
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 export const dataCurta = (iso: string) => {
