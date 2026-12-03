@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useReveal } from '../motion/useReveal'
 import { stackGroups } from '../data/stack'
 import { CabecalhoSecao, IconeTech } from './Ui'
+import { Fundo } from './Fundo'
 
 export function Stack() {
   const ref = useRef<HTMLElement>(null)
@@ -9,6 +10,7 @@ export function Stack() {
 
   return (
     <section ref={ref} id="stack" aria-labelledby="t-stack" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+      <Fundo brilho={[85, 25]} />
       <CabecalhoSecao
         id="t-stack"
         rotulo="// stack"
@@ -21,8 +23,10 @@ export function Stack() {
             <h3 className="m-0 font-mono text-xs font-normal text-acid md:text-[13px]">{g.label}</h3>
             <ul className="m-0 list-none p-0">
               {g.items.map((it) => (
-                <li key={it.nome} className="flex items-center gap-3.5 border-t border-border py-2.5 md:py-3">
-                  <IconeTech nome={it.icone} />
+                <li key={it.nome} className="flex items-center gap-3.5 border-t border-border py-3 transition-[background-color] duration-300 hover:bg-[var(--row-hover)] md:py-3">
+                  <span data-pop className="flex">
+                    <IconeTech nome={it.icone} />
+                  </span>
                   <span className="flex-1 text-[17px] text-bone md:text-[19px]">{it.nome}</span>
                   {it.detalhe ? <span className="text-right font-mono text-[11px] text-muted">{it.detalhe}</span> : null}
                 </li>

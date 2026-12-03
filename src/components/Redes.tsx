@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useReveal } from '../motion/useReveal'
 import { social } from '../data/contact'
 import { CabecalhoSecao, IconeTech } from './Ui'
+import { Fundo } from './Fundo'
 
 /** LinkedIn não tem ícone livre: maleta de traço, no mesmo tamanho dos outros. */
 function IconeLinkedin({ tamanho }: { tamanho: number }) {
@@ -19,6 +20,7 @@ export function Redes() {
 
   return (
     <section ref={ref} id="redes" aria-labelledby="t-redes" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+      <Fundo claro />
       <CabecalhoSecao
         id="t-redes"
         rotulo="// redes"
@@ -32,7 +34,7 @@ export function Redes() {
               href={r.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full items-center gap-4 border border-border bg-surface p-[18px] no-underline transition-[border-color] duration-300 hover:border-edge md:min-h-[240px] md:flex-col md:items-stretch md:justify-between md:gap-10 md:p-7"
+              className="levanta group flex h-full items-center gap-4 border border-border bg-surface p-[18px] no-underline transition-[border-color] duration-300 hover:border-edge md:min-h-[240px] md:flex-col md:items-stretch md:justify-between md:gap-10 md:p-7"
             >
               <span className="flex items-center justify-between md:w-full">
                 {r.icone ? <IconeTech nome={r.icone} tamanho={28} /> : <IconeLinkedin tamanho={28} />}

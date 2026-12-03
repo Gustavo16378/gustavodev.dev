@@ -3,6 +3,7 @@ import { useReveal } from '../motion/useReveal'
 import { porDentro, type ProjetoPorDentro } from '../data/porDentro'
 import { gdev } from '../data/gdev'
 import { CabecalhoSecao } from './Ui'
+import { Fundo } from './Fundo'
 
 function Imagem({ p }: { p: ProjetoPorDentro }) {
   return (
@@ -76,7 +77,9 @@ function Projeto({ p, invertido }: { p: ProjetoPorDentro; invertido: boolean }) 
           <span className="text-acid">A decisão:</span> {p.decisao}
         </p>
         <div data-revelar className="flex items-baseline gap-3 md:gap-3.5">
-          <span className="font-display text-[56px] leading-[0.86] text-acid md:text-[64px]">{p.numero.valor}</span>
+          <span data-contar={/^\d+$/.test(p.numero.valor) ? p.numero.valor : undefined} className="font-display text-[56px] leading-[0.86] text-acid tabular-nums md:text-[64px]">
+            {p.numero.valor}
+          </span>
           <span className="text-[15px] text-muted md:text-base">{p.numero.legenda}</span>
         </div>
         <div data-revelar className="flex gap-5 font-mono text-xs md:gap-6 md:text-[13px]">
@@ -100,6 +103,7 @@ export function PorDentro() {
 
   return (
     <section ref={ref} id="por-dentro" aria-labelledby="t-dentro" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+      <Fundo brilho={[15, 12]} />
       <CabecalhoSecao
         id="t-dentro"
         rotulo="// por dentro"

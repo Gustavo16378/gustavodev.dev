@@ -202,3 +202,87 @@ html.has-cursor * {
     margin-top: 140px;
   }
 }
+
+/* Fundos das seções: uma camada atrás do conteúdo, de ponta a ponta da tela. */
+main {
+  overflow-x: clip;
+}
+main > section {
+  position: relative;
+  isolation: isolate;
+}
+.fundo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* escuro: papel milimetrado em âmbar bem fraco, sumindo nas bordas */
+.fundo-grade::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 100%);
+}
+/* claro: papel com pontinhos e fibra */
+.fundo-papel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--c-bone) 9%, transparent) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+.fundo-papel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+/* brilho âmbar que flutua devagar com a rolagem (o parallax vem do useReveal) */
+.fundo-brilho {
+  position: absolute;
+  width: min(70vw, 900px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-acid) 11%, transparent) 0%, transparent 62%);
+  will-change: transform;
+}
+
+/* cartões que levantam no hover; a imagem de dentro aproxima um pouco */
+.levanta {
+  transition: transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 300ms;
+}
+.levanta:hover {
+  transform: translateY(-6px);
+}
+.levanta img {
+  transition: scale 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.levanta:hover img {
+  scale: 1.04;
+}
+@media (prefers-reduced-motion: reduce) {
+  .levanta,
+  .levanta img {
+    transition: none;
+  }
+  .levanta:hover {
+    transform: none;
+  }
+  .levanta:hover img {
+    scale: 1;
+  }
+}

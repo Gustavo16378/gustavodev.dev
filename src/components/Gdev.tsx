@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useReveal } from '../motion/useReveal'
 import { gdev } from '../data/gdev'
 import { Botao, Rotulo } from './Ui'
+import { Fundo } from './Fundo'
 
 /** A empresa dele: apresenta a GDEV TECH e leva pro site dela. */
 export function Gdev() {
@@ -10,6 +11,7 @@ export function Gdev() {
 
   return (
     <section ref={ref} id="gdev" aria-labelledby="t-gdev" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+      <Fundo claro />
       <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-16">
         <div className="flex flex-col gap-6 md:gap-8">
           <Rotulo>// a empresa</Rotulo>
@@ -31,8 +33,16 @@ export function Gdev() {
           </div>
         </div>
         <div className="flex flex-col gap-6 md:gap-7">
-          <a data-revelar href={gdev.url} target="_blank" rel="noopener noreferrer" className="block aspect-[1920/930] overflow-hidden border border-edge">
-            <img src="/gdev/site.webp" alt="Abertura do site da GDEV TECH" width={1920} height={930} loading="lazy" className="block size-full object-cover" />
+          <a data-revelar href={gdev.url} target="_blank" rel="noopener noreferrer" className="levanta block aspect-[1920/930] overflow-hidden border border-edge">
+            <img
+              src="/gdev/site.webp"
+              alt="Abertura do site da GDEV TECH"
+              width={1920}
+              height={930}
+              loading="lazy"
+              data-parallax="0.08"
+              className="relative -top-[10%] block h-[120%] w-full object-cover"
+            />
           </a>
           <ul className="m-0 list-none border-b border-border p-0">
             {gdev.frentes.map((f) => (

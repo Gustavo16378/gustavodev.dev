@@ -3,6 +3,7 @@ import { useReveal } from '../motion/useReveal'
 import { historia, timeline } from '../data/timeline'
 import { cvs } from '../data/contact'
 import { Botao, Rotulo, TituloSecao } from './Ui'
+import { Fundo } from './Fundo'
 
 export function Historia() {
   const ref = useRef<HTMLElement>(null)
@@ -10,6 +11,7 @@ export function Historia() {
 
   return (
     <section ref={ref} id="historia" aria-labelledby="t-hist" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+      <Fundo brilho={[20, 35]} />
       <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-[72px]">
         <div className="flex flex-col gap-5">
           <Rotulo>// minha história</Rotulo>

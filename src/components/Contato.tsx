@@ -3,6 +3,7 @@ import { useReveal } from '../motion/useReveal'
 import { contact, cvs, social } from '../data/contact'
 import { gdev } from '../data/gdev'
 import { Rotulo } from './Ui'
+import { Fundo } from './Fundo'
 
 export function Contato() {
   const ref = useRef<HTMLElement>(null)
@@ -12,6 +13,7 @@ export function Contato() {
 
   return (
     <section ref={ref} id="contato" aria-labelledby="t-contato" className="mx-auto max-w-[1376px] px-6 pt-[140px] pb-28 md:px-8 md:pt-[220px] md:pb-24">
+      <Fundo brilho={[50, 45]} />
       <Rotulo>// contato</Rotulo>
       <h2 id="t-contato" data-titulo className="mt-5 mb-0 font-display text-[13.3vw] leading-[0.86] uppercase md:text-[clamp(80px,8.9vw,128px)]">
         <a href={`mailto:${contact.email}`} className="block text-bone no-underline transition-[color] duration-200 hover:text-acid">

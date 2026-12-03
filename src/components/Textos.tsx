@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useReveal } from '../motion/useReveal'
 import { destaque, outros } from '../data/textos'
 import { CabecalhoSecao } from './Ui'
+import { Fundo } from './Fundo'
 
 /** A parte de blog: o texto mais recente em destaque e os outros em lista. */
 export function Textos() {
@@ -10,6 +11,7 @@ export function Textos() {
 
   return (
     <section ref={ref} id="textos" aria-labelledby="t-textos" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[180px]">
+      <Fundo claro />
       <CabecalhoSecao
         id="t-textos"
         rotulo="// textos"

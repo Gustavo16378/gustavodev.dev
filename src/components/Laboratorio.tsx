@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useReveal } from '../motion/useReveal'
 import { laboratorio, type Experimento } from '../data/laboratorio'
 import { CabecalhoSecao } from './Ui'
+import { Fundo } from './Fundo'
 
 function Visual({ id }: { id: Experimento['id'] }) {
   if (id === 'buraco-negro')
@@ -13,7 +14,8 @@ function Visual({ id }: { id: Experimento['id'] }) {
           width={970}
           height={590}
           loading="lazy"
-          className="block size-full object-cover"
+          data-parallax="0.08"
+          className="relative -top-[10%] block h-[120%] w-full object-cover"
         />
       </div>
     )
@@ -37,6 +39,7 @@ export function Laboratorio() {
 
   return (
     <section ref={ref} id="laboratorio" aria-labelledby="t-lab" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+      <Fundo claro />
       <CabecalhoSecao
         id="t-lab"
         rotulo="// laboratório"
@@ -56,7 +59,7 @@ export function Laboratorio() {
               {e.url ? <span className="mt-auto font-mono text-xs text-acid md:text-[13px]">ver no ar →</span> : null}
             </>
           )
-          const caixa = 'flex h-full flex-col gap-4 border border-border bg-surface p-4 md:gap-[22px] md:p-6'
+          const caixa = 'levanta flex h-full flex-col gap-4 border border-border bg-surface p-4 md:gap-[22px] md:p-6'
           return (
             <li key={e.id} data-revelar>
               {e.url ? (
