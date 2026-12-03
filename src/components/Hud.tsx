@@ -124,8 +124,8 @@ export function Hud({ menuOpen, onMenu, onRecruiter, sectionsReady }: HudProps) 
           <span className="sr-only">, voltar pro topo</span>
         </button>
 
-        {/* Computador largo: atalhos pras seções principais, no meio do topo. */}
-        <nav aria-label="Seções" className="absolute left-1/2 hidden -translate-x-1/2 gap-7 lg:flex" style={{ top: edge.top }}>
+        {/* Computador: todas as seções no meio do topo, no lugar do botão menu. Abaixo de 1280 px elas não cabem. */}
+        <nav aria-label="Seções" className="absolute left-1/2 hidden -translate-x-1/2 gap-6 xl:flex 2xl:gap-7" style={{ top: edge.top }}>
           {sections
             .filter((s) => s.nav)
             .map((s) => (
@@ -166,7 +166,7 @@ export function Hud({ menuOpen, onMenu, onRecruiter, sectionsReady }: HudProps) 
             onClick={onMenu}
             aria-expanded={menuOpen}
             aria-haspopup="dialog"
-            className="pointer-events-auto -my-[7px] flex min-h-11 items-center gap-2 rounded-[3px] px-3 text-bone"
+            className="pointer-events-auto -my-[7px] flex min-h-11 items-center gap-2 rounded-[3px] px-3 text-bone xl:hidden"
             style={{ border: '1px solid var(--hud-edge)' }}
           >
             <span aria-hidden className="inline-block size-1.5 bg-acid" />
