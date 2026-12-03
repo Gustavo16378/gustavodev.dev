@@ -176,8 +176,9 @@ export function Hud({ menuOpen, onMenu, onRecruiter, sectionsReady }: HudProps) 
       </div>
 
       <div className={`contents ${rodapeClaro ? 'tema-claro' : ''}`}>
-        <div aria-hidden className="hud-band hud-band-bottom absolute inset-x-0 bottom-0 h-[64px]" />
-        <div className="absolute" style={{ bottom: edge.bottom, left: edge.left }} aria-live="polite">
+        {/* Rodapé do HUD só no computador: no celular ele cobria os botões da abertura. */}
+        <div aria-hidden className="hud-band hud-band-bottom absolute inset-x-0 bottom-0 hidden h-[64px] md:block" />
+        <div className="absolute hidden md:block" style={{ bottom: edge.bottom, left: edge.left }} aria-live="polite">
           <p>
             <span className="text-acid">{pad2(active + 1)}</span> / {pad2(sections.length)} · {current.label}
           </p>
