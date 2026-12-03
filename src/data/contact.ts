@@ -8,7 +8,7 @@ export const contact = {
 /** CVs em PDF (public/), baixados pela história e pelo painel do recrutador. */
 export const cvs = [
   { label: 'CV (PT)', longo: 'Currículo em português', href: '/cv-gustavo-lima.pdf', lang: 'pt-BR', language: 'português' },
-  { label: 'CV (EN)', longo: 'Résumé in English', href: '/cv-gustavo-lima-en.pdf', lang: 'en', language: 'inglês' },
+  { label: 'CV (EN)', longo: 'Currículo em inglês', href: '/cv-gustavo-lima-en.pdf', lang: 'en', language: 'inglês' },
 ]
 
 /** Redes, cada uma com o papel dela. Sem ícone oficial (LinkedIn): ícone de traço próprio. */
