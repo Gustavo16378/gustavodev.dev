@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { paginasBlog } from './scripts/paginas-blog'
 
 /**
  * Build: o CSS do site (uns 9 KB com gzip) vai dentro do index.html em vez de um arquivo à parte. Tira a requisição
@@ -28,5 +29,5 @@ function inlineCss(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), inlineCss()],
+  plugins: [react(), tailwindcss(), inlineCss(), paginasBlog()],
 })
