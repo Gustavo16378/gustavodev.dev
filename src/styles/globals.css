@@ -189,7 +189,8 @@ html.has-cursor * {
 }
 @media (min-width: 768px) {
   .secao-clara {
-    padding-bottom: 200px;
+    /* acompanha a altura da tela: no notebook a seção não fica maior que a tela */
+    padding-bottom: clamp(96px, 16svh, 200px);
   }
 }
 
@@ -199,7 +200,7 @@ html.has-cursor * {
 }
 @media (min-width: 768px) {
   .secao-clara {
-    margin-top: 140px;
+    margin-top: clamp(72px, 11svh, 140px);
   }
 }
 

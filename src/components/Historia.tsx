@@ -10,7 +10,7 @@ export function Historia() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="historia" aria-labelledby="t-hist" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="historia" aria-labelledby="t-hist" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[clamp(96px,16svh,200px)]">
       <Fundo brilho={[20, 35]} />
       <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-[72px]">
         <div className="flex flex-col gap-5">

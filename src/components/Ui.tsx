@@ -6,7 +6,7 @@ export function TituloSecao({ id, linhas, className = '' }: { id: string; linhas
     <h2
       id={id}
       data-titulo
-      className={`m-0 font-display text-[clamp(64px,14vw,88px)] leading-[0.86] uppercase md:text-[clamp(96px,10.4vw,150px)] ${className}`}
+      className={`m-0 font-display text-[clamp(64px,14vw,88px)] leading-[0.86] uppercase md:text-[clamp(72px,min(10.4vw,14svh),150px)] ${className}`}
     >
       {linhas.map((l) => (
         <span key={l} className="-mt-[0.16em] block overflow-hidden pt-[0.16em] pb-[0.04em]">
@@ -27,7 +27,7 @@ export function Rotulo({ children }: { children: ReactNode }) {
 /** Cabeçalho padrão das seções: rótulo e título à esquerda, texto à direita no computador. */
 export function CabecalhoSecao({ id, rotulo, linhas, texto }: { id: string; rotulo: string; linhas: string[]; texto?: string }) {
   return (
-    <div className="mb-14 grid gap-7 md:mb-14 md:grid-cols-2 md:items-end md:gap-16">
+    <div className="mb-14 grid gap-7 md:mb-[clamp(40px,6svh,56px)] md:grid-cols-2 md:items-end md:gap-16">
       <div className="flex flex-col gap-5">
         <Rotulo>{rotulo}</Rotulo>
         <TituloSecao id={id} linhas={linhas} />

@@ -9,7 +9,7 @@ export function Stack() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="stack" aria-labelledby="t-stack" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="stack" aria-labelledby="t-stack" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[clamp(96px,16svh,200px)]">
       <Fundo brilho={[85, 25]} />
       <CabecalhoSecao
         id="t-stack"

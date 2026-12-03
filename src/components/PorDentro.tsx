@@ -102,7 +102,7 @@ export function PorDentro() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="por-dentro" aria-labelledby="t-dentro" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="por-dentro" aria-labelledby="t-dentro" className="mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[clamp(96px,16svh,200px)]">
       <Fundo brilho={[15, 12]} />
       <CabecalhoSecao
         id="t-dentro"

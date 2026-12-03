@@ -38,7 +38,7 @@ export function Laboratorio() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="laboratorio" aria-labelledby="t-lab" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="laboratorio" aria-labelledby="t-lab" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[clamp(96px,16svh,200px)]">
       <Fundo claro />
       <CabecalhoSecao
         id="t-lab"

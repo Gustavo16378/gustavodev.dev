@@ -10,7 +10,7 @@ export function Gdev() {
   useReveal(ref)
 
   return (
-    <section ref={ref} id="gdev" aria-labelledby="t-gdev" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[200px]">
+    <section ref={ref} id="gdev" aria-labelledby="t-gdev" className="secao-clara tema-claro mx-auto max-w-[1376px] px-6 pt-[120px] md:px-8 md:pt-[clamp(96px,16svh,200px)]">
       <Fundo claro />
       <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:items-start md:gap-16">
         <div className="flex flex-col gap-6 md:gap-8">
