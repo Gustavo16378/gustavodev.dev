@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
-import type { Plugin, ResolvedConfig } from 'vite'
+import type { Plugin, ResolvedConfig, Rollup } from 'vite'
 import { posts } from '../src/data/blog'
 
 const DOMINIO = 'https://gustavodev.dev'
@@ -8,7 +8,8 @@ const DOMINIO = 'https://gustavodev.dev'
 /**
  * Depois do build, gera o HTML de /blog e de cada texto (blog/<slug>.html) com título, descrição,
  * canônico e prévia de link próprios. O LinkedIn e o WhatsApp não rodam JavaScript: sem isso,
- * todo link de texto mostraria a prévia da home. Também gera o sitemap com todas as páginas.
+ * todo link de texto mostraria a prévia da home. Também gera o sitemap com todas as páginas e, em cada HTML,
+ * o modulepreload do pedaço de código daquela página (o main.tsx carrega cada página sob demanda).
  */
 export function paginasBlog(): Plugin {
   let config: ResolvedConfig
@@ -18,9 +19,11 @@ export function paginasBlog(): Plugin {
     configResolved(c) {
       config = c
     },
-    async writeBundle() {
+    async writeBundle(_opcoes, bundle) {
       const saida = resolve(config.root, config.build.outDir)
-      const modelo = await readFile(join(saida, 'index.html'), 'utf8')
+      const original = await readFile(join(saida, 'index.html'), 'utf8')
+      const modelo = comPreload(original, bundle, 'components/blog/Blog.tsx')
+      await writeFile(join(saida, 'index.html'), comPreload(original, bundle, 'src/App.tsx'))
 
       const paginas = [
         {
@@ -58,6 +61,29 @@ export function paginasBlog(): Plugin {
       )
     },
   }
+}
+
+/**
+ * Acrescenta no <head> o modulepreload do pedaço de código da página (e dos pedaços que ele importa),
+ * pra ele baixar junto com o main em vez de só depois que o main roda.
+ */
+function comPreload(html: string, bundle: Rollup.OutputBundle, modulo: string) {
+  const chunks = Object.values(bundle).filter((c): c is Rollup.OutputChunk => c.type === 'chunk')
+  const alvo = chunks.find((c) => c.facadeModuleId?.endsWith(modulo))
+  if (!alvo) throw new Error(`paginas-blog: não achei o pedaço de ${modulo} no build`)
+  const entrada = chunks.find((c) => c.isEntry)?.fileName
+  const arquivos = new Set<string>()
+  const visitar = (c: Rollup.OutputChunk) => {
+    if (c.fileName === entrada || arquivos.has(c.fileName)) return
+    arquivos.add(c.fileName)
+    for (const i of c.imports) {
+      const filho = bundle[i]
+      if (filho?.type === 'chunk') visitar(filho)
+    }
+  }
+  visitar(alvo)
+  const links = [...arquivos].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('\n    ')
+  return trocar(html, /<\/head>/, `    ${links}\n  </head>`)
 }
 
 const atributo = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')

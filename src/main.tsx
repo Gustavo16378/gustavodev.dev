@@ -1,9 +1,6 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/globals.css'
-import App from './App'
-import { NotFound } from './components/NotFound'
-import { BlogApp } from './components/blog/Blog'
 import { Grain } from './components/Grain'
 import { Cursor } from './components/Cursor'
 
@@ -14,19 +11,28 @@ if (!root) throw new Error('#root não encontrado')
 const isHome = ['/', '/index.html'].includes(window.location.pathname)
 const isBlog = /^\/blog(\/|$)/.test(window.location.pathname)
 
+// Cada página baixa só o código dela: quem abre um artigo não carrega as animações da home, e a home não
+// carrega o leitor do blog. O HTML de cada página já pede o pedaço certo com modulepreload (scripts/paginas-blog.ts),
+// então separar não cria uma espera a mais.
+const App = lazy(() => import('./App'))
+const BlogApp = lazy(() => import('./components/blog/Blog').then((m) => ({ default: m.BlogApp })))
+const NotFound = lazy(() => import('./components/NotFound').then((m) => ({ default: m.NotFound })))
+
 // O preloader estático do index.html: na home o Preloader o substitui; nas outras páginas ele só sai.
 if (!isHome) document.getElementById('boot')?.remove()
 
 createRoot(root).render(
   <StrictMode>
-    {isHome ? (
-      <App />
-    ) : (
-      <>
-        {isBlog ? <BlogApp /> : <NotFound />}
-        <Grain />
-        <Cursor />
-      </>
-    )}
+    <Suspense fallback={null}>
+      {isHome ? (
+        <App />
+      ) : (
+        <>
+          {isBlog ? <BlogApp /> : <NotFound />}
+          <Grain />
+          <Cursor />
+        </>
+      )}
+    </Suspense>
   </StrictMode>,
 )
