@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useReveal } from '../motion/useReveal'
 import { gdev } from '../data/gdev'
-import { Botao, Rotulo } from './Ui'
+import { Botao, IconeTech, Rotulo } from './Ui'
 import { Fundo } from './Fundo'
 
 /** A empresa dele: apresenta a GDEV TECH e leva pro site dela. */
@@ -27,8 +27,14 @@ export function Gdev() {
             <Botao href={gdev.url} cheio externo>
               Conhecer a GDEV TECH
             </Botao>
-            <a href={gdev.instagram} target="_blank" rel="noopener noreferrer" className="font-mono text-[13px] text-bone hover:text-acid">
-              @gdevtech →
+            <a
+              href={gdev.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center gap-2.5 border border-edge px-4 text-[15px] text-bone no-underline transition-[border-color,color] duration-300 hover:border-acid hover:text-acid"
+            >
+              <IconeTech nome="instagram" tamanho={18} />
+              Instagram @gdevtech
             </a>
           </div>
         </div>
@@ -52,9 +58,20 @@ export function Gdev() {
               </li>
             ))}
           </ul>
-          <Botao href={gdev.url} cheio externo className="md:hidden">
-            Conhecer a GDEV TECH
-          </Botao>
+          <div className="flex flex-col gap-3 md:hidden">
+            <Botao href={gdev.url} cheio externo>
+              Conhecer a GDEV TECH
+            </Botao>
+            <a
+              href={gdev.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 border border-edge text-[15px] text-bone no-underline"
+            >
+              <IconeTech nome="instagram" tamanho={18} />
+              Instagram @gdevtech
+            </a>
+          </div>
         </div>
       </div>
     </section>
