@@ -18,9 +18,13 @@ import { Historia } from './components/Historia'
 import { Redes } from './components/Redes'
 import { Contato } from './components/Contato'
 import { RecruiterPanel } from './components/RecruiterPanel'
+import { Faixa } from './components/Faixa'
+
+const FaixaStack = () => <Faixa palavras={['Java', 'Quarkus', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Cloudflare', 'Docker']} />
+const FaixaCamadas = () => <Faixa contorno palavras={['tela', 'api', 'banco', 'deploy', 'app']} />
 
 /** Seções abaixo da abertura, na ordem da página. Montam uma por quadro (ver App). */
-const SECTIONS = [Textos, PorDentro, Laboratorio, Stack, Gdev, Historia, Redes, Contato]
+const SECTIONS = [Textos, PorDentro, Laboratorio, FaixaStack, Stack, Gdev, Historia, Redes, FaixaCamadas, Contato]
 
 export default function App() {
   const { open: menuOpen, show: openMenu, hide: closeMenu } = useOverlayState()
