@@ -89,9 +89,9 @@ function Lista() {
       </nav>
 
       <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-        {lista.map((p) => (
+        {lista.map((p, i) => (
           <li key={p.slug}>
-            <CardArtigo p={p} extra={p.maisLido ? 'mais lido' : undefined} />
+            <CardArtigo p={p} extra={p.maisLido ? 'mais lido' : undefined} prioridade={i === 0} />
           </li>
         ))}
       </ul>
@@ -160,7 +160,7 @@ function PaginaPost({ p }: { p: Post }) {
 
         <div className="w-full max-w-[1180px] px-6 md:px-8">
           <div className="aspect-[4/5] overflow-hidden border border-border md:aspect-[16/9]">
-            <CapaPost p={p} inteira />
+            <CapaPost p={p} inteira prioridade />
           </div>
         </div>
 
@@ -256,7 +256,7 @@ function PaginaPost({ p }: { p: Post }) {
             className="levanta flex flex-1 items-center gap-5 border border-border bg-surface p-4 no-underline"
           >
             <div className="aspect-[16/10] w-[42%] max-w-[200px] flex-none overflow-hidden border border-border">
-              <CapaPost p={proximo} />
+              <CapaPost p={proximo} sizes="200px" />
             </div>
             <span className="flex flex-col gap-2">
               <span className="font-mono text-xs text-acid">próximo artigo →</span>

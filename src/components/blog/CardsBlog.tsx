@@ -36,13 +36,19 @@ export function Etiquetas({ p, extra }: { p: Post; extra?: string }) {
 }
 
 /** Card de artigo: capa, etiquetas, título, resumo, autor e "ler artigo". */
-export function CardArtigo({ p, destaque, extra }: { p: Post; destaque?: boolean; extra?: string }) {
+export function CardArtigo({ p, destaque, extra, prioridade }: { p: Post; destaque?: boolean; extra?: string; prioridade?: boolean }) {
   return (
     <a href={`/blog/${p.slug}`} className="levanta group flex h-full flex-col border border-border bg-surface no-underline">
       <div
         className={`overflow-hidden border-b border-border ${destaque ? 'aspect-[16/9] md:aspect-auto md:h-[clamp(200px,30svh,330px)]' : 'aspect-[16/9]'}`}
       >
-        <CapaPost p={p} inteira={destaque} />
+        <CapaPost
+          p={p}
+          inteira={destaque}
+          prioridade={prioridade}
+          // no destaque a capa vertical ocupa só a altura da caixa: fica estreita
+          sizes={destaque ? '(min-width: 768px) 270px, 45vw' : undefined}
+        />
       </div>
       <span className={`flex flex-1 flex-col gap-3.5 ${destaque ? 'p-5 md:p-8' : 'p-5 md:p-6'}`}>
         <Etiquetas p={p} extra={extra} />
@@ -73,7 +79,7 @@ export function LinhaArtigo({ p }: { p: Post }) {
   return (
     <a href={`/blog/${p.slug}`} className="group flex gap-4 py-5 no-underline md:gap-5">
       <div className="aspect-[4/3] w-[34%] max-w-[170px] flex-none self-start overflow-hidden border border-border">
-        <CapaPost p={p} />
+        <CapaPost p={p} sizes="170px" />
       </div>
       <span className="flex min-w-0 flex-col gap-2">
         <span className="font-mono text-[11px] text-muted md:text-xs">
