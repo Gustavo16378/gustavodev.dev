@@ -1,4 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { gsap } from '../motion/gsap'
+import { prefersReducedMotion } from '../motion/reducedMotion'
 import { useReveal } from '../motion/useReveal'
 import { historia, timeline } from '../data/timeline'
 import { cvs } from '../data/contact'
@@ -7,7 +9,23 @@ import { Fundo } from './Fundo'
 
 export function Historia() {
   const ref = useRef<HTMLElement>(null)
+  const trilhaRef = useRef<HTMLDivElement>(null)
   useReveal(ref)
+
+  // A trilha acende da esquerda pra direita conforme a linha do tempo atravessa a tela.
+  useEffect(() => {
+    const trilha = trilhaRef.current?.querySelector('[data-trilho]')
+    if (!trilha || prefersReducedMotion()) return
+    const tween = gsap.fromTo(
+      trilha,
+      { scaleX: 0 },
+      { scaleX: 1, ease: 'none', scrollTrigger: { trigger: trilhaRef.current, start: 'top 90%', end: 'top 40%', scrub: 0.6 } },
+    )
+    return () => {
+      tween.scrollTrigger?.kill()
+      tween.kill()
+    }
+  }, [])
 
   return (
     <section
@@ -45,36 +63,6 @@ export function Historia() {
               </p>
             ))}
           </div>
-          {/* Celular: a linha do tempo vira uma faixa que desliza pro lado, em vez de oito tópicos empilhados. */}
-          <div data-revelar className="-mx-6 md:hidden">
-            <p className="m-0 flex justify-between px-6 pb-4 font-mono text-[11px] text-muted">
-              <span>linha do tempo</span>
-              <span aria-hidden>arraste →</span>
-            </p>
-            <ol className="m-0 flex snap-x snap-mandatory list-none gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none]">
-              {timeline.map((t, i) => (
-                <li
-                  key={t.when}
-                  className="relative flex w-[68vw] max-w-[280px] flex-none snap-start flex-col gap-2 border-t border-border pt-5"
-                >
-                  <span
-                    aria-hidden
-                    className={`absolute -top-[4px] left-0 size-[7px] ${i === timeline.length - 1 ? 'bg-acid' : 'bg-edge'}`}
-                  />
-                  <span className="font-mono text-xs text-acid">{t.when}</span>
-                  <span className="text-[15px] leading-snug text-bone">{t.what}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <ul className="m-0 hidden list-none border-b border-border p-0 md:block">
-            {timeline.map((t) => (
-              <li key={t.when} data-revelar className="grid grid-cols-[190px_1fr] gap-5 border-t border-border py-5">
-                <span className="font-mono text-[13px] text-acid">{t.when}</span>
-                <span className="text-[17px] leading-snug text-bone">{t.what}</span>
-              </li>
-            ))}
-          </ul>
           <div data-revelar className="flex flex-col gap-2.5 min-[420px]:flex-row md:gap-3.5">
             {cvs.map((cv, i) => (
               <Botao key={cv.href} href={cv.href} cheio={i === 0}>
@@ -83,6 +71,45 @@ export function Historia() {
               </Botao>
             ))}
           </div>
+        </div>
+      </div>
+      {/* Linha do tempo: no celular uma faixa que desliza pro lado; no computador uma trilha de ponta a ponta,
+          que vai se acendendo em âmbar enquanto a seção passa. */}
+      <div data-revelar className="-mx-6 mt-12 md:mx-0 md:mt-[clamp(56px,9svh,104px)]">
+        <p className="m-0 flex justify-between px-6 pb-4 font-mono text-[11px] text-muted md:px-0 md:pb-8 md:text-xs">
+          <span>linha do tempo</span>
+          <span aria-hidden className="md:hidden">
+            arraste →
+          </span>
+        </p>
+        <div ref={trilhaRef} className="relative">
+          <span aria-hidden className="absolute inset-x-0 top-0 hidden h-px bg-border md:block" />
+          <span aria-hidden data-trilho className="absolute inset-x-0 top-0 hidden h-px origin-left bg-acid md:block" />
+          <ol className="m-0 flex snap-x snap-mandatory list-none gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 [scrollbar-width:none] md:grid md:snap-none md:grid-cols-8 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+            {timeline.map((t, i) => {
+              const ultimo = i === timeline.length - 1
+              return (
+                <li
+                  key={t.when}
+                  className="relative flex w-[68vw] max-w-[280px] flex-none snap-start flex-col gap-2 border-t border-border pt-5 md:w-auto md:max-w-none md:border-t-0 md:pt-8"
+                >
+                  <span
+                    aria-hidden
+                    data-pop
+                    className={`absolute left-0 ${
+                      ultimo
+                        ? '-top-[4px] size-[7px] bg-acid md:-top-[6px] md:size-[13px] md:rounded-full md:shadow-[0_0_0_7px_rgb(255_138_31/0.18)]'
+                        : '-top-[4px] size-[7px] bg-edge md:size-[9px] md:rounded-full md:border md:border-acid md:bg-bg'
+                    }`}
+                  />
+                  <span className="font-mono text-xs text-acid">{t.when}</span>
+                  <span className={`text-[15px] leading-snug ${ultimo ? 'font-medium text-bone' : 'text-bone md:text-soft'}`}>
+                    {t.what}
+                  </span>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ export const historia: string[] = [
 
 export const timeline: { when: string; what: string }[] = [
   { when: '13 anos', what: 'Começo a estudar hardware' },
-  { when: '16 anos', what: 'Passo pro software, estudando com o Gustavo Guanabara, a Alura, a Rocketseat e o YouTube' },
+  { when: '16 anos', what: 'Passo pro software, com Guanabara, Alura, Rocketseat e YouTube' },
   { when: '2024', what: 'Primeiros sites, pra família, e depois os primeiros clientes' },
   { when: '2025', what: 'Adianto um ano do ensino médio e entro em Sistemas de Informação' },
   { when: 'nov 2025 a mai 2026', what: 'DS Web Dev, freelance remoto em projetos reais' },
