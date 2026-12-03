@@ -1,4 +1,4 @@
-/** Stack por grupo, com a logo de cada tecnologia (public/icones/, em areia). Sem ícone: marcador âmbar. */
+/** Stack por grupo, com a logo de cada tecnologia (public/icones/, pintada na cor da marca pelo IconeTech). Sem ícone: marcador âmbar. */
 export interface ItemStack {
   nome: string
   detalhe?: string

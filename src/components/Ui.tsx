@@ -75,5 +75,51 @@ export function IconeTech({ nome, tamanho = 22 }: { nome?: string; tamanho?: num
       </span>
     )
   }
-  return <img src={`/icones/${nome}.svg`} alt="" width={tamanho} height={tamanho} loading="lazy" className="block flex-none" />
+  // a logo vira máscara: pinta na cor da marca, ou na cor do texto quando a marca é escura demais pro fundo
+  const url = `url(/icones/${nome}.svg)`
+  return (
+    <span
+      aria-hidden
+      className="block flex-none"
+      style={{
+        width: tamanho,
+        height: tamanho,
+        backgroundColor: COR_MARCA[nome] ?? 'currentColor',
+        maskImage: url,
+        WebkitMaskImage: url,
+        maskSize: 'contain',
+        WebkitMaskSize: 'contain',
+        maskRepeat: 'no-repeat',
+        WebkitMaskRepeat: 'no-repeat',
+        maskPosition: 'center',
+        WebkitMaskPosition: 'center',
+      }}
+    />
+  )
+}
+
+/** Cor oficial de cada logo. Expo, Render, GitHub e Instagram ficam de fora: no fundo escuro sumiriam, então usam a cor do texto. */
+const COR_MARCA: Record<string, string> = {
+  react: '#61DAFB',
+  typescript: '#3178C6',
+  javascript: '#F7DF1E',
+  tailwindcss: '#06B6D4',
+  gsap: '#0AE448',
+  java: '#E76F00',
+  springboot: '#6DB33F',
+  quarkus: '#4695EB',
+  nodedotjs: '#5FA04E',
+  postgresql: '#4169E1',
+  mysql: '#4479A1',
+  cloudflare: '#F38020',
+  hibernate: '#7C8B92',
+  flyway: '#E02B2B',
+  rabbitmq: '#FF6600',
+  docker: '#2496ED',
+  githubactions: '#2088FF',
+  git: '#F03C2E',
+  junit5: '#25A162',
+  figma: '#F24E1E',
+  swagger: '#85EA2D',
+  claude: '#D97757',
 }
