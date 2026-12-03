@@ -159,8 +159,8 @@ function PaginaPost({ p }: { p: Post }) {
         </div>
 
         <div className="w-full max-w-[1180px] px-6 md:px-8">
-          <div className="aspect-[16/10] overflow-hidden border border-border md:aspect-[21/9]">
-            <CapaPost capa={p.capa} />
+          <div className="aspect-[4/5] overflow-hidden border border-border md:aspect-[16/9]">
+            <CapaPost p={p} inteira />
           </div>
         </div>
 
@@ -256,7 +256,7 @@ function PaginaPost({ p }: { p: Post }) {
             className="levanta flex flex-1 items-center gap-5 border border-border bg-surface p-4 no-underline"
           >
             <div className="aspect-[16/10] w-[42%] max-w-[200px] flex-none overflow-hidden border border-border">
-              <CapaPost capa={proximo.capa} />
+              <CapaPost p={proximo} />
             </div>
             <span className="flex flex-col gap-2">
               <span className="font-mono text-xs text-acid">próximo artigo →</span>

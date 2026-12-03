@@ -1,72 +1,48 @@
-import type { Capa } from '../../data/blog'
-
-const FOTOS = {
-  mao: { src: '/foto/mao-sem-fundo.webp', srcSet: '/foto/mao-sem-fundo-640.webp 640w, /foto/mao-sem-fundo.webp 966w' },
-  maos: {
-    src: '/foto/maos-juntas-sem-fundo.webp',
-    srcSet: '/foto/maos-juntas-sem-fundo-640.webp 640w, /foto/maos-juntas-sem-fundo.webp 823w',
-  },
-}
+import type { Post } from '../../data/blog'
 
 /**
- * Capa de um artigo do blog, no estilo capa de vídeo: manchete grande, a foto e uma etiqueta com a ideia central.
- * Tem cores próprias (não segue o tema da seção) e mede tudo pelo tamanho da caixa (cq*), então serve de card
- * e de capa larga sem trocar nada. Na miniatura (`mini`) saem o rótulo e a etiqueta, e a manchete cresce.
+ * Capa de um artigo: o card que foi junto no post do LinkedIn (vertical, 4:5).
+ * Em card e miniatura ele preenche a caixa a partir do topo, onde fica a manchete.
+ * Inteira (topo do artigo), aparece completo sobre um fundo feito da própria imagem desfocada.
  */
-export function CapaPost({ capa, mini = false, className = '' }: { capa: Capa; mini?: boolean; className?: string }) {
-  // A manchete ocupa a parte da esquerda: o tamanho sai da linha mais comprida, pra nunca invadir a foto.
-  const maior = Math.max(...capa.linhas.map((l) => l.length))
-  const largura = mini ? 66 : 60
-  const tamanho = Math.min(mini ? 15 : 11, largura / (maior * 0.46))
-  const foto = FOTOS[capa.foto]
+export function CapaPost({ p, inteira = false, className = '' }: { p: Post; inteira?: boolean; className?: string }) {
+  const src = `/capas/${p.slug}.webp`
+  const srcSet = `/capas/${p.slug}-540.webp 540w, /capas/${p.slug}.webp 1080w`
 
-  return (
-    <div
-      aria-hidden
-      className={`relative size-full overflow-hidden [container-type:size] ${className}`}
-      style={{
-        backgroundColor: '#0f0d0b',
-        backgroundImage:
-          'radial-gradient(circle at 80% 42%, rgb(255 138 31 / 0.22) 0, transparent 52%), linear-gradient(to right, rgb(255 138 31 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 138 31 / 0.05) 1px, transparent 1px)',
-        backgroundSize: 'auto, 5cqw 5cqw, 5cqw 5cqw',
-        color: '#f5f2ec',
-      }}
-    >
+  if (!inteira) {
+    return (
       <img
-        src={foto.src}
-        srcSet={foto.srcSet}
-        sizes="(min-width: 768px) 420px, 280px"
+        src={src}
+        srcSet={srcSet}
+        sizes="(min-width: 768px) 480px, 100vw"
         alt=""
         loading="lazy"
         decoding="async"
-        className="absolute right-[-2cqw] bottom-0 h-[96cqh] w-auto max-w-none"
+        width={1080}
+        height={1350}
+        className={`block size-full bg-[#0f0d0b] object-cover object-top ${className}`}
       />
-      <div className="absolute inset-0 flex flex-col justify-between" style={{ padding: mini ? '7cqh 6cqw' : '7cqh 5cqw' }}>
-        {mini ? null : (
-          <span className="font-mono text-[max(9px,min(2.2cqw,4cqh))] tracking-[0.06em] text-[#ff8a1f] uppercase">
-            {'// '}
-            {capa.rotulo}
-          </span>
-        )}
-        <span className="flex flex-col" style={{ fontSize: `min(${tamanho}cqw, ${mini ? 24 : 17}cqh)`, width: `${largura}cqw` }}>
-          {capa.linhas.map((l, i) => (
-            <span
-              key={l}
-              className="font-display leading-[0.9] uppercase [text-shadow:0_0.04em_0.25em_rgb(0_0_0/0.6)]"
-              style={{ color: i === capa.destaque ? '#ff8a1f' : '#f5f2ec' }}
-            >
-              {l}
-            </span>
-          ))}
-        </span>
-        {mini ? (
-          <span />
-        ) : (
-          <span className="w-fit bg-[#ff8a1f] px-[1.4cqw] py-[0.8cqh] font-mono text-[max(9px,min(2cqw,3.6cqh))] font-bold text-[#0f0d0b]">
-            {capa.etiqueta}
-          </span>
-        )}
-      </div>
+    )
+  }
+
+  return (
+    <div className={`relative size-full overflow-hidden bg-[#0f0d0b] ${className}`}>
+      <img
+        src={`/capas/${p.slug}-540.webp`}
+        alt=""
+        aria-hidden
+        className="absolute inset-0 size-full scale-110 object-cover opacity-45 blur-2xl"
+      />
+      <img
+        src={src}
+        srcSet={srcSet}
+        sizes="(min-width: 768px) 560px, 90vw"
+        alt={`Card do post no LinkedIn: ${p.titulo}`}
+        width={1080}
+        height={1350}
+        fetchPriority="high"
+        className="relative mx-auto block h-full w-auto object-contain md:py-[3%] drop-shadow-[0_24px_48px_rgb(0_0_0/0.5)]"
+      />
     </div>
   )
 }

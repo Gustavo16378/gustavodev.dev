@@ -42,7 +42,7 @@ export function CardArtigo({ p, destaque, extra }: { p: Post; destaque?: boolean
       <div
         className={`overflow-hidden border-b border-border ${destaque ? 'aspect-[16/9] md:aspect-auto md:h-[clamp(200px,30svh,330px)]' : 'aspect-[16/9]'}`}
       >
-        <CapaPost capa={p.capa} />
+        <CapaPost p={p} inteira={destaque} />
       </div>
       <span className={`flex flex-1 flex-col gap-3.5 ${destaque ? 'p-5 md:p-8' : 'p-5 md:p-6'}`}>
         <Etiquetas p={p} extra={extra} />
@@ -73,7 +73,7 @@ export function LinhaArtigo({ p }: { p: Post }) {
   return (
     <a href={`/blog/${p.slug}`} className="group flex gap-4 py-5 no-underline md:gap-5">
       <div className="aspect-[4/3] w-[34%] max-w-[170px] flex-none self-start overflow-hidden border border-border">
-        <CapaPost capa={p.capa} mini />
+        <CapaPost p={p} />
       </div>
       <span className="flex min-w-0 flex-col gap-2">
         <span className="font-mono text-[11px] text-muted md:text-xs">
