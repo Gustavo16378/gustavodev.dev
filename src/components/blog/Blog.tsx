@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { posts, temas, minutosDeLeitura, dataCurta, type Post, type Bloco } from '../../data/blog'
+import { posts, temas, versaoCompleta, type Post, type Bloco } from '../../data/blog'
 import { CapaPost } from './CapaPost'
+import { Autor, CardArtigo } from './CardsBlog'
 import { NotFound } from '../NotFound'
 
 const DOMINIO = 'https://gustavodev.dev'
@@ -37,28 +38,15 @@ function Topo() {
   )
 }
 
-function CardPost({ p }: { p: Post }) {
-  return (
-    <a href={`/blog/${p.slug}`} className="levanta flex h-full flex-col border border-border bg-surface no-underline">
-      <div className="aspect-[16/10] overflow-hidden border-b border-border">
-        <CapaPost capa={p.capa} />
-      </div>
-      <span className="flex flex-1 flex-col gap-3 p-5 md:p-6">
-        <span className="font-mono text-[11px] text-muted md:text-xs">
-          {dataCurta(p.data)} · {p.temas.join(' · ')} · {minutosDeLeitura(p)} min
-        </span>
-        <span className="text-xl leading-snug font-medium text-bone md:text-[22px]">{p.titulo}</span>
-        <span className="text-[15px] leading-relaxed text-muted">{p.resumo}</span>
-      </span>
-    </a>
-  )
-}
-
 function Lista() {
   const inicial = new URLSearchParams(window.location.search).get('tema')
   const [tema, setTema] = useState<string | null>(inicial && temas.includes(inicial) ? inicial : null)
   const lista = useMemo(() => (tema ? posts.filter((p) => p.temas.includes(tema)) : posts), [tema])
-  usePagina('Blog · Gustavo Barbosa Lima', 'Textos sobre back-end, arquitetura, banco de dados e carreira, a partir do que aparece em projeto de verdade.', '/blog')
+  usePagina(
+    'Blog · Gustavo Barbosa Lima',
+    'Artigos sobre back-end, arquitetura, banco de dados e carreira, a partir do que aparece em projeto de verdade.',
+    '/blog',
+  )
 
   const escolher = (t: string | null) => {
     setTema(t)
@@ -72,11 +60,12 @@ function Lista() {
         <div className="flex flex-col gap-5">
           <span className="font-mono text-xs text-acid md:text-[13px]">{'// blog'}</span>
           <h1 className="m-0 font-display text-[clamp(64px,14vw,88px)] leading-[0.86] uppercase md:text-[clamp(72px,min(10.4vw,14svh),150px)]">
-            Como eu penso
+            Blog
           </h1>
         </div>
-        <p className="m-0 max-w-[500px] text-[17px] leading-relaxed text-muted md:text-[19px]">
-          Os textos que publico no LinkedIn sobre os problemas de back-end que aparecem em projeto de verdade, reunidos num lugar só.
+        <p className="m-0 max-w-[520px] text-[17px] leading-relaxed text-muted md:text-[19px]">
+          Artigos sobre back-end, banco de dados, arquitetura e carreira, a partir do que aparece em projeto de verdade. Todos começaram no
+          LinkedIn, e os marcados com “+ código e referências” vão mais fundo aqui.
         </p>
       </div>
 
@@ -102,7 +91,7 @@ function Lista() {
       <ul className="m-0 grid list-none gap-5 p-0 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {lista.map((p) => (
           <li key={p.slug}>
-            <CardPost p={p} />
+            <CardArtigo p={p} extra={p.maisLido ? 'mais lido' : undefined} />
           </li>
         ))}
       </ul>
@@ -140,22 +129,32 @@ function PaginaPost({ p }: { p: Post }) {
     <main className="pb-28">
       <article className="flex flex-col items-center">
         <div className="flex w-full max-w-[820px] flex-col gap-6 px-6 pt-10 pb-10 md:px-8 md:pt-16">
+          <a href="/blog" className="font-mono text-xs text-acid no-underline">
+            ← blog
+          </a>
           <span className="flex flex-wrap gap-2 font-mono text-[11px] text-muted md:text-xs">
             {p.temas.map((t) => (
-              <a key={t} href={`/blog?tema=${encodeURIComponent(t)}`} className="border border-edge px-2.5 py-1 text-muted no-underline hover:text-acid">
+              <a
+                key={t}
+                href={`/blog?tema=${encodeURIComponent(t)}`}
+                className="border border-edge px-2.5 py-1 text-muted no-underline hover:text-acid"
+              >
                 {t}
               </a>
             ))}
           </span>
           <h1 className="m-0 text-[clamp(34px,5vw,58px)] leading-[1.08] font-medium tracking-[-0.01em] text-bone">{p.titulo}</h1>
-          <div className="flex items-center gap-3.5 pt-1">
-            <img src="/foto/gustavo-avatar.webp" alt="" width={48} height={48} className="size-12 rounded-full bg-surface object-cover" />
-            <span className="flex flex-col gap-1">
-              <span className="text-base font-medium text-bone">Gustavo Barbosa Lima</span>
-              <span className="font-mono text-xs text-muted">
-                {dataCurta(p.data)} · {minutosDeLeitura(p)} min de leitura
-              </span>
-            </span>
+          <p className="m-0 text-lg leading-relaxed text-muted md:text-xl">{p.resumo}</p>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
+            <Autor p={p} tamanho={44} />
+            <a
+              href={p.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-muted no-underline hover:text-acid"
+            >
+              publicado primeiro no LinkedIn ↗
+            </a>
           </div>
         </div>
 
@@ -169,16 +168,65 @@ function PaginaPost({ p }: { p: Post }) {
           {corpo.map((b, k) => (
             <BlocoTexto key={k} b={b} />
           ))}
+          {versaoCompleta(p) ? (
+            <>
+              <div className="mt-10 flex flex-col gap-3 border-t-2 border-double border-edge pt-8">
+                <span className="w-fit bg-acid px-2.5 py-1 font-mono text-xs text-bg">além do LinkedIn</span>
+                <p className="m-0 text-base leading-relaxed text-muted">
+                  O post acabava aí em cima. Daqui pra baixo é o que não coube lá: o código, os detalhes e onde ler mais.
+                </p>
+              </div>
+              {p.aprofundamento!.map((b, k) => (
+                <BlocoTexto key={`a${k}`} b={b} />
+              ))}
+            </>
+          ) : null}
+          {p.referencias?.length ? (
+            <section aria-labelledby="t-refs" className="mt-6 flex flex-col gap-4">
+              <h2 id="t-refs" className="m-0 font-mono text-sm font-normal text-acid">
+                referências e leituras
+              </h2>
+              <ul className="m-0 flex list-none flex-col gap-0 border-t border-border p-0 text-base">
+                {p.referencias.map((r) => {
+                  const interno = r.href.startsWith('/')
+                  return (
+                    <li key={r.href} className="border-b border-border">
+                      <a
+                        href={r.href}
+                        {...(interno ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                        className="flex min-h-12 items-center justify-between gap-4 py-3 text-bone no-underline hover:text-acid"
+                      >
+                        <span>{r.titulo}</span>
+                        <span aria-hidden className="flex-none font-mono text-xs text-muted">
+                          {interno ? '→' : '↗'}
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ) : null}
           {temPergunta ? (
             <aside className="mt-4 flex flex-col gap-3 border border-border bg-surface p-6 md:p-7">
               <span className="font-mono text-xs text-acid">a pergunta que deixei no LinkedIn</span>
               <span className="text-xl leading-snug text-bone md:text-[22px]">{ultimo as string}</span>
-              <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-mono text-[13px] text-acid no-underline">
+              <a
+                href={p.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center font-mono text-[13px] text-acid no-underline"
+              >
                 responder no LinkedIn →
               </a>
             </aside>
           ) : (
-            <a href={p.linkedin} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center font-mono text-[13px] text-acid no-underline">
+            <a
+              href={p.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex min-h-11 items-center font-mono text-[13px] text-acid no-underline"
+            >
               ver a conversa no LinkedIn →
             </a>
           )}
@@ -186,21 +234,32 @@ function PaginaPost({ p }: { p: Post }) {
 
         <div className="flex w-full max-w-[1180px] flex-col gap-5 px-6 pt-16 md:flex-row md:px-8 md:pt-24">
           <div className="flex flex-1 items-center gap-5 border border-border p-6">
-            <img src="/foto/gustavo-avatar.webp" alt="" width={72} height={72} className="size-[72px] flex-none rounded-full bg-surface object-cover" />
+            <img
+              src="/foto/gustavo-avatar.webp"
+              alt=""
+              width={72}
+              height={72}
+              className="size-[72px] flex-none rounded-full bg-surface object-cover"
+            />
             <span className="flex flex-col gap-2">
               <span className="text-lg font-medium text-bone">Gustavo Barbosa Lima</span>
-              <span className="text-[15px] leading-relaxed text-muted">Dev full-stack em Palmas. Escrevo sobre o que aparece nos projetos de verdade.</span>
+              <span className="text-[15px] leading-relaxed text-muted">
+                Dev full-stack em Palmas. Escrevo sobre o que aparece nos projetos de verdade.
+              </span>
               <a href="/" className="font-mono text-xs text-acid no-underline">
                 conhecer o site →
               </a>
             </span>
           </div>
-          <a href={`/blog/${proximo.slug}`} className="levanta flex flex-1 items-center gap-5 border border-border bg-surface p-4 no-underline">
+          <a
+            href={`/blog/${proximo.slug}`}
+            className="levanta flex flex-1 items-center gap-5 border border-border bg-surface p-4 no-underline"
+          >
             <div className="aspect-[16/10] w-[42%] max-w-[200px] flex-none overflow-hidden border border-border">
               <CapaPost capa={proximo.capa} />
             </div>
             <span className="flex flex-col gap-2">
-              <span className="font-mono text-xs text-acid">próximo texto →</span>
+              <span className="font-mono text-xs text-acid">próximo artigo →</span>
               <span className="text-lg leading-snug text-bone md:text-xl">{proximo.titulo}</span>
             </span>
           </a>
