@@ -3,22 +3,6 @@ import { useReveal } from '../motion/useReveal'
 import { laboratorio, type Experimento } from '../data/laboratorio'
 import { CabecalhoSecao } from './Ui'
 
-function DesenhoMapaDeCalor() {
-  return (
-    <svg viewBox="0 0 260 260" className="size-[180px] md:size-[260px]" role="img" aria-label="Mapa de calor de posições num mapa do jogo">
-      <rect x="20" y="20" width="220" height="220" fill="none" stroke="var(--c-edge)" />
-      <path d="M20 100 H120 V20 M140 240 V150 H240 M80 240 V180 H20" fill="none" stroke="var(--c-edge)" />
-      <circle cx="96" cy="66" r="34" fill="var(--c-acid)" fillOpacity="0.22" />
-      <circle cx="96" cy="66" r="16" fill="var(--c-acid)" fillOpacity="0.5" />
-      <circle cx="182" cy="196" r="40" fill="var(--c-acid)" fillOpacity="0.18" />
-      <circle cx="182" cy="196" r="18" fill="var(--c-acid)" fillOpacity="0.45" />
-      <circle cx="58" cy="210" r="12" fill="var(--c-acid)" fillOpacity="0.35" />
-      <circle cx="170" cy="70" r="6" fill="var(--c-bone)" />
-      <circle cx="130" cy="130" r="6" fill="var(--c-bone)" />
-    </svg>
-  )
-}
-
 function Visual({ id }: { id: Experimento['id'] }) {
   if (id === 'buraco-negro')
     return (
@@ -31,12 +15,6 @@ function Visual({ id }: { id: Experimento['id'] }) {
           loading="lazy"
           className="block size-full object-cover"
         />
-      </div>
-    )
-  if (id === 'cs2')
-    return (
-      <div className="flex h-[200px] items-center justify-center bg-bg md:h-[300px]">
-        <DesenhoMapaDeCalor />
       </div>
     )
   return (
@@ -63,9 +41,9 @@ export function Laboratorio() {
         id="t-lab"
         rotulo="// laboratório"
         linhas={['Por gosto']}
-        texto="O que eu construo sem cliente nenhum pedindo. É onde eu testo física, dados e ideias que ainda não viraram produto."
+        texto="O que eu construo sem cliente nenhum pedindo. É onde eu testo física e ideias que ainda não viraram produto."
       />
-      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-[1.3fr_1fr_1fr] md:gap-6">
+      <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-[1.4fr_1fr] md:gap-6">
         {laboratorio.map((e) => {
           const conteudo = (
             <>

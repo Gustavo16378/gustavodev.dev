@@ -1,6 +1,6 @@
 /** O que ele constrói por gosto, sem cliente pedindo. */
 export interface Experimento {
-  id: 'buraco-negro' | 'cs2' | 'cardapio'
+  id: 'buraco-negro' | 'cardapio'
   tag: string
   titulo: string
   texto: string
@@ -14,12 +14,6 @@ export const laboratorio: Experimento[] = [
     titulo: 'Buraco negro no navegador',
     texto: 'Simulação que curva a luz em volta do buraco negro em tempo real, no estilo do Gargantua de Interestelar.',
     url: 'https://buraco-negro.pages.dev',
-  },
-  {
-    id: 'cs2',
-    tag: 'dados · próximo da fila',
-    titulo: 'Analisador de demos do CS2',
-    texto: 'Mapa de calor, replay das rodadas e perfil de cada jogador, lidos direto das demos.',
   },
   {
     id: 'cardapio',
