@@ -30,7 +30,7 @@ export function Historia() {
             width={823}
             height={1052}
             loading="lazy"
-            className="mt-1 block aspect-[4/3] h-auto w-full object-cover object-[50%_18%] md:mt-3 md:aspect-auto md:h-auto md:max-w-[440px]"
+            className="mt-1 block h-auto w-full max-w-[400px] md:mt-3 md:max-w-[440px]"
           />
         </div>
         <div className="flex flex-col gap-8 md:gap-9 md:pt-10">
