@@ -8,9 +8,11 @@ export const gdev = {
   ],
   frentes: [
     { titulo: 'Sites e sistemas', texto: 'Sites, painéis, APIs e apps feitos do zero, sem template.' },
-    { titulo: 'Presença digital', texto: 'Google Empresas, redes e o que faz a empresa ser encontrada.' },
+    { titulo: 'Atendimento com IA', texto: 'Agentes sob medida que atendem, marcam horário e montam o pedido.' },
+    { titulo: 'Redes sociais e vídeo', texto: 'Gestão do Instagram, com posts e reels editados.' },
+    { titulo: 'Tráfego pago', texto: 'Anúncios com página própria e relatório de quantos clientes vieram.' },
+    { titulo: 'Presença digital', texto: 'Google Empresas, e-mail profissional e identidade visual.' },
     { titulo: 'Suporte e manutenção', texto: 'O site continua no ar, atualizado e seguro depois da entrega.' },
-    { titulo: 'Vídeo e conteúdo', texto: 'Gravação e edição com parceiros, conversando com o site.' },
-    { titulo: 'Setor público', texto: 'Portais pra câmaras municipais, com contrato e nota fiscal.' },
+    { titulo: 'Setor público', texto: 'Sites, portais da transparência e sistemas pra câmaras e prefeituras.' },
   ],
 }
