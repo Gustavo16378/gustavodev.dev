@@ -30,6 +30,23 @@ const li = (id: string) => `https://www.linkedin.com/feed/update/urn:li:activity
 
 export const posts: Post[] = [
   {
+    slug: 'aumentar-o-pool-nao-acelera-o-banco',
+    titulo: 'Aumentar o pool não deixa o banco mais rápido',
+    resumo:
+      'Quando aparece "Connection is not available, request timed out", a primeira reação quase sempre é aumentar o pool. Na maioria das vezes isso não resolve, e em vários casos piora.',
+    data: '2026-12-09',
+    temas: ['banco de dados', 'performance'],
+    linkedin: li('7536558093413900288'),
+    corpo: [
+      'Quando a API começa a ficar lenta e aparece "Connection is not available, request timed out", a primeira reação quase sempre é aumentar o pool de conexões. Sobe de 10 para 50, depois de 50 para 200. Na maioria das vezes isso não resolve, e em vários casos piora.',
+      'O banco não processa 200 consultas ao mesmo tempo só porque existem 200 conexões abertas. Ele tem um número limitado de núcleos e de disco. Passando desse ponto, as conexões a mais ficam disputando CPU, lock e I/O, e cada consulta demora mais do que demoraria numa fila curta.',
+      'A própria documentação do HikariCP traz um teste da Oracle que mostra isso. Reduzir o pool de 2048 para 96 conexões levou o tempo de resposta de cerca de 100 ms para 2 ms. A fórmula sugerida como ponto de partida é o número de núcleos vezes dois, somado à quantidade de discos efetivos. Para muitos sistemas, o padrão de 10 conexões já é suficiente.',
+      'Quando o pool esgota, o problema costuma estar em quem segura a conexão por tempo demais. Transação aberta enquanto o código espera uma API externa, consulta sem índice, N+1 do Hibernate carregando coleção dentro de loop. Cada um desses casos prende uma conexão que poderia estar livre em milissegundos.',
+      'Antes de mexer no maximum-pool-size, vale olhar quanto tempo cada conexão fica emprestada. O HikariCP expõe isso nas métricas (usage, pending e timeout), e com o Actuator dá para ver direto pelo Micrometer.',
+      'Qual foi o maior pool que vocês já viram em produção, e o que estava segurando as conexões de verdade?',
+    ],
+  },
+  {
     slug: 'evento-duplicado-no-consumidor',
     titulo: 'O evento vai chegar duas vezes no consumidor',
     resumo:
